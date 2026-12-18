@@ -1,6 +1,6 @@
 # feat-16: Scan and validate RSS source manifests
 
-- Status: Proposed
+- Status: In Progress
 - Created: 2026-11-26
 - Feature ID: feat-16-scan-and-validate-rss-sources
 
@@ -46,13 +46,14 @@ or schedulers.
 
 ## Implementation status
 
-Proposed. No baseline DTR, CU draft or ITR exists for this feature yet. Design
-starts from a fresh `dtr-builder` baseline of the relevant existing structure
-(`pipelines/ingestion`, its `conf/` inputs and the `scripts/newspipe` launcher);
-record the DTR path and the ITR directory
-(`.LLMDD/ITRS/feat-16-scan-and-validate-rss-sources/`) here once produced. Move
-to In Progress when CUs are assigned; Implemented only after all waves finish
-and E2E verification is green. Record implementing commit(s) here at that point.
+In Progress. Baseline DTR produced by `dtr-builder` at
+`.LLMDD/DTRS/feat-16-scan-and-validate-rss-sources/newspipe.dtr`; 11 CUs
+(cu-001..cu-011) compiled under
+`.LLMDD/ITRS/feat-16-scan-and-validate-rss-sources/` and executed as 5 waves.
+The code lead's E2E report (`e2e-verification.txt`) is PASS and both pipeline
+test suites are green; Designer E2E verification is pending. Move to Implemented
+only after that E2E verification is green, and record the implementing
+commit(s) here at that point.
 
 ## Acceptance criteria
 
