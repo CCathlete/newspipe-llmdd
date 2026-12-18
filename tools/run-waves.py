@@ -26,30 +26,16 @@ from cu_scope import (NoTouch, has_enforceable_patterns, is_touched,
 
 # ── Defaults ───────────────────────────────────────────────────────
 
-DEFAULT_CODER_MODEL: str = "nvidia/nvidia/nemotron-3.5-lightning-30b-a3b"
+DEFAULT_CODER_MODEL: str = ""  # empty => let opencode choose model automatically
 DEFAULT_LEAD_MODEL: str = ""  # empty => let opencode choose model automatically
 DEFAULT_CU_TIMEOUT: int = 300
 DEFAULT_LEAD_TIMEOUT: int = 300
 DEFAULT_MAX_FIX_ITERATIONS: int = 3
 
 # ── Fallback defaults ───────────────────────────────────────────────
-# Coder fallbacks: Nvidia models tried in order when the primary coder
-# fails (refusal, error, or activity timeout). The first two are measured
-# on this host with stdin isolated (gpt-oss ~5s, laguna ~18s) and are the
-# frequent fallbacks. The rest are ordered by known latency, slowest last:
-# diffusiongemma (unverified solo, ~2s by reputation), deepseek ~260s,
-# then glm-5.3-flash as the last resort -- on 2026-10-29 it hung past 90s
-# even solo with stdin isolated. Nvidia-only by policy: no cross-provider
-# entries. Dead models removed after live probes: kimi-k3 (EOL
-# 2026-10-15), magistral-small-2506 (HTTP 404), mistral-7b-instruct-v0.3
-# (not found).
-DEFAULT_CODER_FALLBACKS: list[str] = [
-    "nvidia/openai/gpt-oss-20b",
-    "nvidia/poolside/laguna-xs-2.1",
-    "nvidia/google/diffusiongemma-26b-a4b-it",
-    "nvidia/deepseek-ai/deepseek-v4.1-flash",
-    "nvidia/z-ai/glm-5.3-flash",
-]
+# Coder fallbacks: none by default. When --coder-model is empty opencode
+# selects the coder model automatically, exactly like the lead.
+DEFAULT_CODER_FALLBACKS: list[str] = []
 # Lead fallbacks: larger Nvidia models tried in order when the primary
 # lead fails (activity timeout or non-zero exit). Ordered by observed
 # latency (gpt-oss ~8s, nemotron-120b ~11s, glimmer ~60s, glm-5.3 ~240s).
@@ -1219,14 +1205,15 @@ def run_coder(cu_file: Path, cu_id: str, fallback_chain: ModelFallbackChain,
             _warn(f"Fallback attempt {model_idx}: trying {C.BOLD}{model}{C.RESET}")
             print(f"    {C.DIM}Trying fallback model: {model}{C.RESET}")
 
-        cmd: list[str] = [
-            "opencode", "run",
-            "--model", model,
+        cmd: list[str] = ["opencode", "run"]
+        if model:
+            cmd.extend(["--model", model])
+        cmd.extend([
             "--agent", "llmdd/coder",
             "--format", "json",
             "--auto",
             prompt,
-        ]
+        ])
 
         # Open log file via monadic wrapper
         log_fh: typing.TextIO
@@ -1905,14 +1892,15 @@ def _run_coder_correction(cu_file: Path, cu_id: str, model: str,
     for attempt in range(3):
         log_file: Path = log_dir / f"{cu_id}.correction-{attempt}.log"
         attempt_usage: TokenUsage = TokenUsage()
-        cmd: list[str] = [
-            "opencode", "run",
-            "--model", model,
+        cmd: list[str] = ["opencode", "run"]
+        if model:
+            cmd.extend(["--model", model])
+        cmd.extend([
             "--agent", "llmdd/coder",
             "--format", "json",
             "--auto",
             prompt,
-        ]
+        ])
         log_fh: typing.TextIO
         match _open_file(log_file, "w"):
             case Ok(log_fh):
@@ -2310,7 +2298,7 @@ async def main_async(args: argparse.Namespace) -> int:
     _info(f"Project:       {C.BOLD}{project_dir}{C.RESET}")
     _info(f"App:           {C.BOLD}{app_name}{C.RESET}")
     _info(f"CUs found:     {C.BOLD}{len(cu_map)}{C.RESET}")
-    _info(f"Coder model:   {args.coder_model}")
+    _info(f"Coder model:   {args.coder_model or '(opencode auto)'}")
     _info(f"Coder fallbacks: {', '.join(args.coder_fallbacks) if args.coder_fallbacks else '(none)'}")
     _info(f"Lead model:    {args.lead_model or '(opencode auto)'}")
     _info(f"Lead fallbacks: {', '.join(args.lead_fallbacks) if args.lead_fallbacks else '(none)'}")
