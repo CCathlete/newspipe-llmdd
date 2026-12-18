@@ -1,0 +1,5 @@
+# ACCEPTANCE: cu-001
+
+- Spec criterion 2 (manifest loads): Designer-run E2E after `scripts/newspipe up`: `scripts/newspipe run ingestion` no longer aborts with `source scan failed: manifest not found: conf/sources.json` and logs the `source scan: candidates=...` summary.
+- Spec criterion 6 (persistence): the snapshot lands at the repository root `target/source-validation/source-validation.json`, not under `pipelines/ingestion/target/`.
+- Spec criterion 11 (regression): `cd pipelines/ingestion && sbt test` prints `All tests passed.` and `cd pipelines/enrichment && sbt test` prints `All tests passed.`.

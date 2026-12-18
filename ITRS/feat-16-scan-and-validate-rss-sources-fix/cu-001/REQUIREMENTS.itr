@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-001
+
+Resolve the source-scan manifest and validation-store paths against the repository root (the parent of the discovered conf/ directory) when they are relative. This fixes spec criteria 2 and 6 at runtime: scripts/newspipe launches each pipeline with cwd pipelines/<name>, where conf/sources.json does not exist, while ConfLoader.discover finds <repo>/conf by walking upward. Absolute paths and values injected through the process environment or .env must keep their exact value. The pure Env.load(cfg, dot) overload used by tests keeps its current behaviour (no resolution).

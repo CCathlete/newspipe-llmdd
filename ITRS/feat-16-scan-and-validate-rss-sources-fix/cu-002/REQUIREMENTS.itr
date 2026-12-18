@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-002
+
+Lock the cu-001 resolution behaviour with regression tests in the existing EnvPrecedenceSpec: relative source-scan paths are anchored at the repository root, and an absolute manifest path is preserved. No production source is changed by this CU.

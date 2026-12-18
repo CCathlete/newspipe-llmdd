@@ -1,0 +1,12 @@
+[
+  {
+    "wave": 1,
+    "description": "Resolve source-scan manifest and result paths against the repository root in Env.scala, so the ingestion Main stops aborting when the launcher runs it from pipelines/ingestion.",
+    "cus": ["cu-001"]
+  },
+  {
+    "wave": 2,
+    "description": "Regression tests for the path resolution in EnvPrecedenceSpec; depends on the cu-001 overload.",
+    "cus": ["cu-002"]
+  }
+]
