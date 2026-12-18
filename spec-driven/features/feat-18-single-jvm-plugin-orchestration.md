@@ -1,4 +1,4 @@
-# feat-18: Single-JVM plugin orchestration
+# feat-18: Single-JVM plugin orchestration and centralized logging
 
 - Status: Proposed
 - Created: 2026-12-19
@@ -10,7 +10,7 @@ Running the pipelines currently means several JVMs (sbt plus a forked applicatio
 
 ## Synopsis
 
-In scope: a runtime contract package, a Spark runtime plugin that owns a single Spark session, a modular queue plugin with a lean in-process adapter (a Kafka adapter may be added later in its infrastructure layer without changing pipeline code), an orchestration module that boots one JVM and runs every pipeline plugin concurrently with bounded resources, and migration of the existing ingestion and enrichment pipelines onto the plugin contract as independently versioned sbt packages. Kafka is removed from the runtime path, readiness checks and launcher status. Out of scope: the centralized logger (feat-19), distributed or multi-machine execution, LLM/AI inference (already removed), and changes to the Bronze/Silver/Gold table semantics delivered by feat-17.
+In scope: a runtime contract package, a Spark runtime plugin that owns a single Spark session, a modular queue plugin with a lean in-process adapter (a Kafka adapter may be added later in its infrastructure layer without changing pipeline code), an orchestration module that boots one JVM and runs every pipeline plugin concurrently with bounded resources, and migration of the existing ingestion and enrichment pipelines onto the plugin contract as independently versioned sbt packages. Kafka is removed from the runtime path, readiness checks and launcher status. Also in scope: a centralized logger plugin that receives structured events from every plugin over gRPC, persists them in embedded SQLite and renders colorful animated console output. Out of scope: distributed or multi-machine execution, LLM/AI inference (already removed), and changes to the Bronze/Silver/Gold table semantics delivered by feat-17.
 
 ## Requirements
 
@@ -22,6 +22,10 @@ In scope: a runtime contract package, a Spark runtime plugin that owns a single 
 6. Removing Kafka does not remove durability: Bronze remains the durable record and unenriched items can be replayed on startup.
 7. The orchestrator starts and stops all plugins within the NewsPipe process lifecycle; no daemon or scheduler survives exit.
 8. Pipeline behaviour and tests stay equivalent to the current separate-process pipelines.
+9. Every plugin can emit structured log events through a probe without knowing where they are rendered; probes deliver to one central logger over gRPC.
+10. The central logger persists every accepted event in an embedded SQLite database and renders colorful animations for live events, degrading to plain lines when not attached to a terminal.
+11. A probe never blocks pipeline execution: bounded buffer, drop-oldest policy, an exposed dropped counter and a stderr fallback when the logger is unreachable.
+12. The logger starts and stops with orchestration; no daemon survives exit, and events from all pipelines appear in one ordered stream with source and severity.
 
 ## Acceptance criteria
 
@@ -33,6 +37,10 @@ In scope: a runtime contract package, a Spark runtime plugin that owns a single 
 6. An item left unenriched in Bronze is replayed after restart.
 7. `scripts/newspipe down` leaves no orchestrator, pipeline thread or Spark process running.
 8. Both pipelines' test suites pass under the plugin packaging.
+9. Events from two pipeline plugins appear in one console stream with their source names, and every rendered event is present in SQLite with timestamp, source, level and message.
+10. In a pseudo-terminal the renderer animates (colors and a live status line); piped output contains no ANSI escapes.
+11. With the logger stopped, pipelines keep running through the stderr fallback without blocking; a flooded probe drops by policy and reports the dropped count.
+12. `scripts/newspipe down` stops the logger and leaves no process or open database handle.
 
 ## Tests
 
@@ -47,6 +55,11 @@ In scope: a runtime contract package, a Spark runtime plugin that owns a single 
 | restart replay probe | unenriched Bronze rows processed | Pending |
 | `scripts/newspipe down` then process probe | no children left | Pending |
 | `cd pipelines/ingestion && sbt test` / `cd pipelines/enrichment && sbt test` | all tests pass | Pending |
+| Two plugins emit; read console and SQLite | both sources present, persisted | Pending |
+| Renderer under a pseudo-TTY | ANSI sequences and animation frames | Pending |
+| Renderer piped through `cat` | no ANSI escapes | Pending |
+| Kill the logger, keep emitting | pipeline continues, stderr fallback | Pending |
+| Emit beyond buffer capacity | dropped counter grows, no blocking | Pending |
 
 ## Edge cases
 
@@ -58,6 +71,10 @@ In scope: a runtime contract package, a Spark runtime plugin that owns a single 
 | New pipeline added later | Planned | Depends only on the contract and is registered in orchestration. |
 | Queue adapter swapped to Kafka later | Planned | Port unchanged; adapter lives in the queue plugin infrastructure. |
 | Spark session requested twice | Planned | Runtime returns the single existing session. |
+| Logger slow or paused | Planned | Bounded buffer drops oldest and counts drops. |
+| Broken gRPC connection | Planned | Probe falls back to stderr and retries with backoff. |
+| Concurrent SQLite writers | Planned | Single writer thread batches inserts; readers see committed rows. |
+| Terminal resized during animation | Planned | Renderer re-reads width each frame. |
 
 ## Implementation status
 
