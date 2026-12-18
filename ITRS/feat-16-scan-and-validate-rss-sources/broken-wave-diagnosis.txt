@@ -1,0 +1,39 @@
+feat-16-scan-and-validate-rss-sources broken-wave diagnosis (2026-12-18)
+
+REPORTED STATE
+- Designer live run: scripts/newspipe run both -> ingestion aborted with
+  "java.lang.RuntimeException: source scan failed: manifest not found: conf/sources.json"
+  (Main.scala:28); enrichment kept polling.
+- Confirmed live in this session: conf/sources.json exists at the repository root
+  (committed ed519e8), while pipelines/ingestion/conf/sources.json does not exist.
+  ConfLoaderSpec ("finds conf/ by walking upward from a nested working directory")
+  proves the conf directory is discovered upward from the pipeline cwd.
+
+BREAK -> CU -> EVIDENCE
+- Spec criterion 2 (manifest loads) -> cu-002 (JsonSourceManifestReader),
+  cu-006 (SourceScanService), cu-008 (Env wiring).
+  - Env.scala:60-63 passes source-scan.manifest-path through unresolved.
+  - SourceScanService.scala:68 calls reader.read(manifestPath) with that raw string.
+  - cu-008 IMPLEMENTATION_STEPS lines 11 and 63 specify
+    manifest-path = "conf/sources.json" and the raw EnvConfig field verbatim.
+  - scripts/newspipe starts sbt inside pipelines/<name>, so the relative path
+    resolves to pipelines/ingestion/conf/sources.json.
+- Spec criterion 6 (persistence path) -> same root cause for results-path:
+  target/source-validation/source-validation.json would land under
+  pipelines/ingestion/target instead of the repository root.
+
+CLASSIFICATION
+Design defect. The CU content assumed cwd = repository root; the implementation
+matches the CU exactly, so this is not an implementation deviation.
+
+ROOT-CAUSE HYPOTHESIS
+Still broken because the design never anchors the source-scan manifest and
+results paths to the repository root, even though ConfLoader already discovers
+that root upward from the pipeline cwd; the scan therefore aborts before probing.
+
+FIX DRAFT
+.LLMDD/ITRS/feat-16-scan-and-validate-rss-sources.fix.batch.json (validated with
+validate-steps.py: PASS cu-001, PASS cu-002)
+- cu-001: resolve manifest/results paths in Env.scala against the parent of the
+  discovered conf directory (wave 1).
+- cu-002: regression tests in EnvPrecedenceSpec (wave 2, depends on cu-001).
