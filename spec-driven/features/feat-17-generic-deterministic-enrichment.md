@@ -1,6 +1,6 @@
 # feat-17: Generic deterministic enrichment
 
-- Status: Proposed
+- Status: Implemented
 - Created: 2026-12-18
 - Feature ID: feat-17-generic-deterministic-enrichment
 
@@ -64,4 +64,12 @@ In scope: deterministic enrichment of collected RSS items using offline analytic
 
 ## Implementation status
 
-Proposed. No baseline DTR, CU draft or ITR exists yet. A fresh `dtr-builder` baseline of `pipelines/enrichment` and the shared domain model is required before CU drafting; record the DTR path and ITR directory here once produced. Move to In Progress when CUs are assigned; Implemented only after all waves finish and E2E verification is green.
+Implemented. CUs cu-001..cu-008 compiled under
+`.LLMDD/ITRS/feat-17-generic-deterministic-enrichment/` and merged in commit
+`fe53a37`; waves 1-5 converged with zero escalations (waves 3 and 5 hit coder
+timeouts that the code lead completed and re-verified). Independent re-run:
+enrichment `sbt test` 43/43 green (11 suites), ingestion `sbt test` 55/55 green;
+no opencode residue in enrichment main sources. Follow-up: cu-003's ACCEPTANCE
+prove `grep -c '"topics"'` is defective (prints 2; the semantic check
+`grep -c '"topics" ->'` prints 1) and should be corrected in a future frame
+revision.
