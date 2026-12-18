@@ -1,0 +1,5 @@
+# ACCEPTANCE: cu-002
+
+- Spec criterion 1 no model readiness: `grep -RIn 'opencode\|CliReadinessProbe' pipelines/enrichment/src/main/scala/newspipe/application/ports/Ports.scala` prints no lines.
+- Spec criterion 8 readiness covers Kafka and object storage only: `grep -c 'trait KafkaReadinessProbe\|trait ObjectStoreReadinessProbe' pipelines/enrichment/src/main/scala/newspipe/application/ports/Ports.scala` prints `2`.
+- Spec criterion 3 multilingual: the detector is proved by `LanguageAnalyzerSpec` in cu-007.

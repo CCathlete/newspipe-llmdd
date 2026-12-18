@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-003
+
+Add the deterministic offline analyzer suite behind the Analyzer and Summarizer ports: extractive summary, TF keyword topics, lexicon sentiment, rule urgency, gazetteer countries and actors, gazetteer geo area and a SimHash fingerprint for dedupe. Every analyzer is a pure function of AnalysisInput with no clock, network, model or mutable state.

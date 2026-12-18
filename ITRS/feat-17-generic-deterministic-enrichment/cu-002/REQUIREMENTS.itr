@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-002
+
+Replace the enrichment boundary set with ports for the deterministic pipeline and add the multilingual language detector. The LLM enrichment port and the CLI readiness port disappear; readiness keeps only Kafka and object storage. Every analyzer is a port implementation, so adding one never changes the service.

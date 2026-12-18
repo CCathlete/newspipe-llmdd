@@ -1,0 +1,7 @@
+[
+  {"wave": 1, "description": "Generic enrichment domain vocabulary and record; every later CU compiles against these types.", "cus": ["cu-001"]},
+  {"wave": 2, "description": "Ports, Lingua dependency and language analyzer.", "cus": ["cu-002"]},
+  {"wave": 3, "description": "Text/entity analyzers, the analytics service and the Bronze/Silver/Gold Delta sinks; disjoint files.", "cus": ["cu-003", "cu-004", "cu-005"]},
+  {"wave": 4, "description": "Wiring: remove LLM adapters and probes, readiness on Kafka plus object storage, Env/conf paths, AppContainer, migrated specs.", "cus": ["cu-006"]},
+  {"wave": 5, "description": "Verification: codec/multilingual/determinism and storage/duplicate/analyzer-failure specs.", "cus": ["cu-007", "cu-008"]}
+]

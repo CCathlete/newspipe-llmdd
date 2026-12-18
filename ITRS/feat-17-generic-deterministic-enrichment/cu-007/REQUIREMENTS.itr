@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-007
+
+Add the design-level specs for the generic record: codec round-trip with all three facet variants, multilingual detection for English, German, French, Spanish and Portuguese, and byte-identical facets JSON for the same fixture batch enriched twice.

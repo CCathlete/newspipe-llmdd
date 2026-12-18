@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-006
+
+Remove the LLM enrichment path and the model readiness probes, reduce readiness to Kafka and object storage, replace the opencode configuration with storage paths, and construct the deterministic service in AppContainer. Delete the adapters and specs that existed only for the CLI client, and migrate EnvPrecedenceSpec to the remaining keys.

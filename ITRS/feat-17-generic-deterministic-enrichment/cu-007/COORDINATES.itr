@@ -1,0 +1,5 @@
+# COORDINATES: cu-007
+
+FILE.pipelines/enrichment/src/test/scala/newspipe/GenericCodecSpec.scala (creation)
+FILE.pipelines/enrichment/src/test/scala/newspipe/LanguageAnalyzerSpec.scala (creation)
+FILE.pipelines/enrichment/src/test/scala/newspipe/DeterminismSpec.scala (creation)

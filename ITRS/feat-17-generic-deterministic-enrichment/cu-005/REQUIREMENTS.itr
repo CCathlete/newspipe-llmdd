@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-005
+
+Persist the generic record in three layers under the new enrichment tables. Bronze merges on id so the JSON payload is replaced, never duplicated; Silver deletes by item id and appends long-format rows; Gold recomputes the affected days from Silver and appends per-day counters. The first run creates each Delta table.

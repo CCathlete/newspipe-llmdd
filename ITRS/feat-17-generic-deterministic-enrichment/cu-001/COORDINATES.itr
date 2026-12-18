@@ -1,0 +1,8 @@
+# COORDINATES: cu-001
+
+FILE.pipelines/enrichment/src/main/scala/newspipe/domain/valueObjects/Language.scala (creation)
+FILE.pipelines/enrichment/src/main/scala/newspipe/domain/models/FacetValue.scala (creation)
+FILE.pipelines/enrichment/src/main/scala/newspipe/domain/models/Enrichment.scala (replacement)
+FILE.pipelines/enrichment/src/main/scala/newspipe/domain/models/BronzeUnit.scala (replacement)
+TYPE.pipelines.enrichment.src.main.scala.newspipe.domain.models.Enrichment.scala.Enrichment (existing)
+TYPE.pipelines.enrichment.src.main.scala.newspipe.domain.models.BronzeUnit.scala.BronzeUnit (existing)

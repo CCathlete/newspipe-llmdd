@@ -1,0 +1,18 @@
+{
+  "id": "H-GENERIC-DETERMINISTIC-ENRICHMENT",
+  "statement": "The proposed change at FILE.pipelines/enrichment/src/main/scala/newspipe/domain/models/Enrichment.scala, FILE.pipelines/enrichment/src/main/scala/newspipe/domain/models/BronzeUnit.scala, FILE.pipelines/enrichment/src/main/scala/newspipe/application/services/EnrichmentService.scala and FILE.pipelines/enrichment/build.sbt - replace fixed-field LLM enrichment with a generic facet-map record stored as JSON at Bronze, normalized at Silver and aggregated at Gold by deterministic offline analyzers - satisfies open-topic, multilingual, deterministic enrichment without violating the hexagonal port boundary, item identity/dedupe, or the no-LLM-inference constraint.",
+  "dtr_coordinates": [
+    "FILE.pipelines/enrichment/src/main/scala/newspipe/domain/models/Enrichment.scala",
+    "FILE.pipelines/enrichment/src/main/scala/newspipe/domain/models/BronzeUnit.scala",
+    "FILE.pipelines/enrichment/src/main/scala/newspipe/application/services/EnrichmentService.scala",
+    "FILE.pipelines/enrichment/src/main/scala/newspipe/application/ports/Ports.scala",
+    "FILE.pipelines/enrichment/src/main/scala/newspipe/infrastructure/bronze/DeltaMergeSink.scala",
+    "FILE.pipelines/enrichment/src/main/scala/newspipe/infrastructure/llm-data-enricher/OpenCodeCliClient.scala",
+    "FILE.pipelines/enrichment/src/main/scala/newspipe/control/dependencyInjection/AppContainer.scala",
+    "FILE.pipelines/enrichment/src/main/scala/newspipe/control/entryPoint/Main.scala",
+    "FILE.pipelines/enrichment/build.sbt"
+  ],
+  "gate_probability_for_correctness": 0.85,
+  "prior": 0.8,
+  "justification": "Baseline evidence from the DTR and sources: Enrichment and BronzeUnit hard-code seven fixed fields (summary, countries, geoArea, topics, actors, urgency, language); OpenCodeCliClient is the per-item AI adapter and EnrichmentService invokes it; DeltaMergeSink writes the same fixed seven-column enrichment schema; language defaults to en with no detector dependency; the enrichment build already carries Spark, circe and ScalaTest, so offline analytics needs no new build infrastructure; all nine redesign coordinates exist in the feat-17 DTR; the enrichment test suite provides a regression baseline. Deterministic offline analyzers from Maven Central can therefore replace the LLM path while Bronze keeps a generic JSON payload and Silver/Gold normalize it."
+}

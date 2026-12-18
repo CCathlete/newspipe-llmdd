@@ -1,0 +1,27 @@
+# CU-ID: legend
+# CU-TYPE: LegendCU
+# TIMESTAMP: 2026-12-18T19:53:31.434254122Z
+# DTR-COORDINATES: 
+
+Legend for feat-17-generic-deterministic-enrichment.
+
+CU IDs: arch, legend, cu-001 through cu-008.
+
+WAVE ORDER: wave 1 cu-001; wave 2 cu-002; wave 3 cu-003, cu-004, cu-005; wave 4 cu-006; wave 5 cu-007, cu-008. CUs in one wave touch disjoint files.
+
+SECTIONS: REQUIREMENTS (what the CU delivers), COORDINATES (exact DTR keys, an absent key means creation), IMPLEMENTATION_STEPS (numbered, fenced, proved), ACCEPTANCE (spec test IDs with commands and expected results).
+
+STATUS values: COMPLETED, BLOCKED, ESCALATED. SEVERITY values: CRITICAL, MAJOR, MINOR, TRIVIAL.
+
+FacetValue variants: Text(value), Number(value), Terms(values) where Term(label, score).
+
+Facet keys emitted by the deterministic suite: language, language-confidence, topics, countries, actors, geo-area, sentiment, sentiment-score, urgency, simhash, diagnostics.
+
+Reason codes: ok, undetermined-language, analyzer-error, summary-error, empty-input.
+
+Prove: a command under each step; a step without a passing Prove is not done.
+
+Do NOT touch: an explicit per-step list; violating it is a CRITICAL finding.
+
+Stop when: the step's Prove command has the stated output and the named next CU owns the remainder.
+

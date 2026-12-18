@@ -1,0 +1,5 @@
+# ACCEPTANCE: cu-007
+
+- Spec criteria 2, 3, 4 and 8: `cd pipelines/enrichment && sbt "testOnly newspipe.GenericCodecSpec newspipe.LanguageAnalyzerSpec newspipe.DeterminismSpec"` prints `[info] All tests passed`.
+- Spec criterion 3 multilingual: `grep -c '"de"' pipelines/enrichment/src/test/scala/newspipe/LanguageAnalyzerSpec.scala` prints `1`.
+- Spec criterion 4 determinism: `grep -c 'byte-identical' pipelines/enrichment/src/test/scala/newspipe/DeterminismSpec.scala` prints `1`.

@@ -1,0 +1,4 @@
+# COORDINATES: cu-003
+
+FILE.pipelines/enrichment/src/main/scala/newspipe/infrastructure/analyzers/TextAnalyzers.scala (creation)
+FILE.pipelines/enrichment/src/main/scala/newspipe/infrastructure/analyzers/EntityAnalyzers.scala (creation)

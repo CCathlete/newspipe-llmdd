@@ -1,0 +1,5 @@
+# ACCEPTANCE: cu-008
+
+- Spec criteria 5 and 6: `cd pipelines/enrichment && sbt "testOnly newspipe.StorageSpec"` prints `[info] All tests passed`.
+- Spec criterion 7: `cd pipelines/enrichment && sbt "testOnly newspipe.AnalyzerFailureSpec"` prints `[info] All tests passed`.
+- Spec criterion 9: `cd pipelines/enrichment && sbt test` prints `[info] All tests passed`.

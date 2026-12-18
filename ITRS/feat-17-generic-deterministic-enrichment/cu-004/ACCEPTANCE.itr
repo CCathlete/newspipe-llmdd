@@ -1,0 +1,5 @@
+# ACCEPTANCE: cu-004
+
+- Spec criterion 1 deterministic: `grep -RIn 'opencode\|ProcessBuilder\|Instant.now' pipelines/enrichment/src/main/scala/newspipe/application/services/EnrichmentService.scala` prints no lines.
+- Spec criterion 6 containment: `grep -c 'def safe' pipelines/enrichment/src/main/scala/newspipe/application/services/EnrichmentService.scala` prints `1`.
+- Spec criterion 5 dedupe: `grep -c 'distinctBy' pipelines/enrichment/src/main/scala/newspipe/application/services/EnrichmentService.scala` prints `1`.

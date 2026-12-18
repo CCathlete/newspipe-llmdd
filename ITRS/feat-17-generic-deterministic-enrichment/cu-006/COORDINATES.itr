@@ -1,0 +1,16 @@
+# COORDINATES: cu-006
+
+FILE.pipelines/enrichment/src/main/scala/newspipe/infrastructure/env/Env.scala (replacement)
+FILE.pipelines/enrichment/src/main/scala/newspipe/control/dependencyInjection/AppContainer.scala (replacement)
+FILE.conf/enrichment.conf (replacement)
+FILE.pipelines/enrichment/src/main/scala/newspipe/infrastructure/llm-data-enricher/CliReadinessProbe.scala (deleted)
+FILE.pipelines/enrichment/src/main/scala/newspipe/infrastructure/llm-data-enricher/OpenCodeModelReadinessProbe.scala (deleted)
+FILE.pipelines/enrichment/src/main/scala/newspipe/infrastructure/llm-data-enricher/OpenCodeCliClient.scala (deleted)
+FILE.pipelines/enrichment/src/main/resources/prompts/enrich.txt (deleted)
+FILE.pipelines/enrichment/src/test/scala/newspipe/OpenCodeParserSpec.scala (deleted)
+FILE.pipelines/enrichment/src/test/scala/newspipe/OpenCodeTimeoutSpec.scala (deleted)
+FILE.pipelines/enrichment/src/test/scala/newspipe/StdinIsolationSpec.scala (deleted)
+FILE.pipelines/enrichment/src/test/scala/newspipe/ModelFallbackSpec.scala (deleted)
+FILE.pipelines/enrichment/src/test/scala/newspipe/MergeBackfillSpec.scala (deleted)
+FILE.pipelines/enrichment/src/test/scala/newspipe/EnvPrecedenceSpec.scala (replacement)
+TYPE.pipelines.enrichment.src.main.scala.newspipe.infrastructure.env.Env.scala.Env (existing)

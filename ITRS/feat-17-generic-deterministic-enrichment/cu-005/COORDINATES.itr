@@ -1,0 +1,6 @@
+# COORDINATES: cu-005
+
+FILE.pipelines/enrichment/src/main/scala/newspipe/infrastructure/bronze/DeltaEnrichmentSink.scala (creation)
+FILE.pipelines/enrichment/src/main/scala/newspipe/infrastructure/silver/DeltaSilverSink.scala (creation)
+FILE.pipelines/enrichment/src/main/scala/newspipe/infrastructure/gold/DeltaGoldSink.scala (creation)
+FILE.pipelines/enrichment/src/main/scala/newspipe/infrastructure/bronze/DeltaMergeSink.scala (deleted)

@@ -1,0 +1,11 @@
+# COORDINATES: cu-002
+
+FILE.pipelines/enrichment/build.sbt (dependency added)
+FILE.pipelines/enrichment/src/main/scala/newspipe/application/ports/Ports.scala (replacement)
+FILE.pipelines/enrichment/src/main/scala/newspipe/infrastructure/analyzers/LanguageAnalyzer.scala (creation)
+TYPE.pipelines.enrichment.src.main.scala.newspipe.application.ports.Ports.scala.RssSource (kept)
+TYPE.pipelines.enrichment.src.main.scala.newspipe.application.ports.Ports.scala.BronzeMergeSink (kept)
+TYPE.pipelines.enrichment.src.main.scala.newspipe.application.ports.Ports.scala.DependencyProbe (kept)
+TYPE.pipelines.enrichment.src.main.scala.newspipe.application.ports.Ports.scala.KafkaReadinessProbe (kept)
+TYPE.pipelines.enrichment.src.main.scala.newspipe.application.ports.Ports.scala.ObjectStoreReadinessProbe (kept)
+TYPE.pipelines.enrichment.src.main.scala.newspipe.application.ports.Ports.scala.ProbeResult (kept)

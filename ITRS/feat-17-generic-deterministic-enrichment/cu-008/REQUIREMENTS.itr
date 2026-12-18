@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-008
+
+Add the Spark-backed storage spec and the containment spec: Bronze keeps the JSON payload, Silver explodes long-format rows, Gold counts per day and dimension, a re-ingested item id never duplicates rows, and a throwing or rejecting analyzer becomes a diagnostics facet while every item still completes.

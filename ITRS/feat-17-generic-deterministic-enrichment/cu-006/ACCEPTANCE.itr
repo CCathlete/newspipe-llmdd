@@ -1,0 +1,6 @@
+# ACCEPTANCE: cu-006
+
+- Spec criterion 1 no LLM client and no model probe: `! grep -rq 'opencode\|OpenCode' pipelines/enrichment/src/main` exits 0 with no output.
+- Spec criterion 8 readiness with only Kafka and object storage: `grep -c 'new TcpKafkaReadinessProbe\|new HttpObjectStoreReadinessProbe' pipelines/enrichment/src/main/scala/newspipe/control/dependencyInjection/AppContainer.scala` prints `2`.
+- Spec criterion 9 both pipelines compile and test: `cd pipelines/enrichment && sbt Test/compile` prints `[success]`, `cd pipelines/enrichment && sbt test` prints `[info] All tests passed`, and `cd pipelines/ingestion && sbt test` prints `[info] All tests passed`.
+- Spec criterion 9 relevance-classification untouched: `git diff --name-only -- pipelines/relevance-classification` prints no paths.

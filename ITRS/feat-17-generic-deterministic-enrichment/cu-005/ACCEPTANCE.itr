@@ -1,0 +1,6 @@
+# ACCEPTANCE: cu-005
+
+- Spec criterion 5 Bronze JSON: `grep -c 'unit.enrichment.facetsJson' pipelines/enrichment/src/main/scala/newspipe/infrastructure/bronze/DeltaEnrichmentSink.scala` prints `1`.
+- Spec criterion 5 Silver long format: `grep -c 'final case class SilverRow' pipelines/enrichment/src/main/scala/newspipe/infrastructure/silver/DeltaSilverSink.scala` prints `1`.
+- Spec criterion 5 Gold counters: `grep -c 'lit("topic")' pipelines/enrichment/src/main/scala/newspipe/infrastructure/gold/DeltaGoldSink.scala` prints `1`.
+- Spec criterion 6 no duplicate rows: `grep -c 'MERGE INTO' pipelines/enrichment/src/main/scala/newspipe/infrastructure/bronze/DeltaEnrichmentSink.scala` prints `1` and `grep -c 'DELETE FROM' pipelines/enrichment/src/main/scala/newspipe/infrastructure/silver/DeltaSilverSink.scala` prints `1`.

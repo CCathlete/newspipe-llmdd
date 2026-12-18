@@ -1,0 +1,33 @@
+# CU-ID: arch
+# CU-TYPE: ArchCU
+# TIMESTAMP: 2026-12-18T19:53:31.431928124Z
+# DTR-COORDINATES: 
+
+Architecture rules for the generic deterministic enrichment module of NewsPipe.
+
+LAYER.ORDER: domain > application > infrastructure > control. Dependencies point inward only. The generic record and facet ADT live in domain/models; language is a domain/valueObjects opaque type; analyzer, detector, summarizer, sink and consumer boundaries live in application/ports; deterministic analyzer implementations and Delta sinks live in infrastructure; construction lives in control/dependencyInjection.
+
+ARCH.HEX: application/ports/Ports.scala owns every boundary. EnrichmentService depends on Analyzer, LanguageDetector, Summarizer, BronzeMergeSink, SilverSink, GoldSink and RawConsumer traits, never on concrete adapters.
+
+ARCH.DI: every adapter instance is constructed in control/dependencyInjection/AppContainer.scala. No service locator, no global mutable singleton, no companion-object state.
+
+ARCH.DIP: high-level EnrichmentService defines the work; infrastructure adapters implement the ports. Analyzer implementations are pure functions of AnalysisInput.
+
+ARCH.NO_CROSS_LAYER: domain imports no Spark, Kafka, HTTP or Lingua. Application imports domain plus the standard library and logging. Infrastructure imports application and domain. Control imports all layers.
+
+ARCH.DETERMINISTIC: no clock, random, network or LLM call inside analyzers. enrichedAt is set once by the service from the poll timestamp and is excluded from the canonical facets JSON.
+
+ARCH.STORAGE: Bronze stores the generic JSON payload, Silver stores one long-format row per (item, attribute, label) with a score, Gold stores per-day counters by language, topic, country and publisher. Bronze merges on id; Silver deletes by item id then appends; Gold deletes by day then appends.
+
+APP.LANGUAGE: Scala 3.3.4 on JDK 21 with sbt. No Any type is introduced: every facet value is a FacetValue case and every failure is Either[String, A].
+
+ARCH.SEVERITY: CRITICAL, MAJOR, MINOR, TRIVIAL. CRITICAL and MAJOR stop the chain.
+
+STATUS: every Coder reports COMPLETED, BLOCKED or ESCALATED with a self-assessed SEVERITY in its feedback file.
+
+Prove: each implementation step carries the exact command and expected output that demonstrates the step landed.
+
+Do NOT touch: pipelines/enrichment/src/main/scala/newspipe/infrastructure/llm-data-enricher, pipelines/ingestion/**, conf/feeds.conf, scripts/newspipe, .env
+
+Stop when: all CU proves are green and no forbidden file has changed.
+

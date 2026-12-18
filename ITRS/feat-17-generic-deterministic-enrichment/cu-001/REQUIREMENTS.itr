@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-001
+
+Replace the fixed enrichment record with a generic one: a typed core of language and summary plus an open facet map, and keep the existing item identity algorithm byte-identical. Facet values are a closed ADT so circe can round-trip them, and the canonical JSON sorts facet keys so the same input always serializes to the same bytes.

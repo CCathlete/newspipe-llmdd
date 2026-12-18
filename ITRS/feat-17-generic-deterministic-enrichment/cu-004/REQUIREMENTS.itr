@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-004
+
+Orchestrate one deterministic enrichment pass per poll: detect language once, run every analyzer and the summarizer with failure containment, merge facets, preserve item identity and dedupe, then write Bronze, Silver and Gold. A failed analyzer becomes a diagnostics facet; a failed language detection drops only that item.

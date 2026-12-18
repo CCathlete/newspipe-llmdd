@@ -1,0 +1,5 @@
+# ACCEPTANCE: cu-001
+
+- Spec criterion 2 generic record: `grep -c 'facets: Map\[String, FacetValue\]' pipelines/enrichment/src/main/scala/newspipe/domain/models/Enrichment.scala` prints `1`.
+- Spec criterion 5 identity: `grep -c 'Integer.toUnsignedString(base.hashCode)' pipelines/enrichment/src/main/scala/newspipe/domain/models/BronzeUnit.scala` prints `1`.
+- Spec criterion 8 refinable schema: `grep -c 'def canonicalFacets' pipelines/enrichment/src/main/scala/newspipe/domain/models/Enrichment.scala` prints `1`.

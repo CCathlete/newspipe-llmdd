@@ -1,0 +1,5 @@
+# ACCEPTANCE: cu-003
+
+- Spec criterion 2 facets: `grep -c '"topics"' pipelines/enrichment/src/main/scala/newspipe/infrastructure/analyzers/TextAnalyzers.scala` prints `1`.
+- Spec criterion 3 multilingual: the detectors are exercised by `LanguageAnalyzerSpec` and `DeterminismSpec` in cu-007.
+- Spec criterion 7 containment: `grep -c 'def analyze' pipelines/enrichment/src/main/scala/newspipe/infrastructure/analyzers/TextAnalyzers.scala` prints `4` and `grep -c 'def analyze' pipelines/enrichment/src/main/scala/newspipe/infrastructure/analyzers/EntityAnalyzers.scala` prints `2`, every one returning Either[String, Map[String, FacetValue]].
