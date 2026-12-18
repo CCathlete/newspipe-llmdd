@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-010
+
+Close the feature with executable verification: a replay spec for the Bronze-first consumer and a repository check script that proves the single-JVM invariants (no Kafka in the runtime path, no pipeline-to-pipeline dependency, one launcher child, one SparkSession builder). The script is the launcher and status gate the Designer runs before sign-off.

@@ -1,0 +1,9 @@
+# COORDINATES: cu-005
+
+FILE.plugins/logger/src/main/scala/newspipe/logger/ConsoleRenderer.scala (creation)
+FILE.plugins/logger/src/main/scala/newspipe/logger/LoggerProbe.scala (creation)
+FILE.plugins/logger/src/test/scala/newspipe/logger/ConsoleRendererSpec.scala (creation)
+FILE.plugins/logger/src/test/scala/newspipe/logger/LoggerProbeSpec.scala (creation)
+FILE.plugins/logger/src/main/scala/newspipe/logger/LogEvent.scala (dependency, read-only)
+FILE.plugins/logger/src/main/scala/newspipe/logger/LogProtocol.scala (dependency, read-only)
+FILE.plugins/runtime-contract/src/main/scala/newspipe/contract/RuntimeContract.scala (LogProbe port, read-only)

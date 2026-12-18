@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-007
+
+Turn enrichment into an independent plugin package. It depends only on newspipe-runtime-contract, consumes RssItems from the Queue port, replays unenriched Bronze rows on startup, receives the single SparkSession through RuntimeContext, drops Kafka from its build, config, readiness and adapters, and exposes an EnrichmentPlugin for the orchestrator.

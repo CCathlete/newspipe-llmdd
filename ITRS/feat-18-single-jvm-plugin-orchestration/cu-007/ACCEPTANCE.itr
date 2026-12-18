@@ -1,0 +1,6 @@
+# ACCEPTANCE: cu-007
+
+- Spec criterion 2 contract-only pipeline dependency: `grep -c 'newspipe-runtime-contract' pipelines/enrichment/build.sbt` prints `1` and `! grep -q 'newspipe-ingestion' pipelines/enrichment/build.sbt` exits 0.
+- Spec criterion 5 no Kafka in the runtime path: `! grep -RIn -i 'kafka' pipelines/enrichment/src/main conf/enrichment.conf` exits 0.
+- Spec criterion 6 Bronze replay: `grep -c 'language IS NULL OR language' pipelines/enrichment/src/main/scala/newspipe/infrastructure/bronze/BronzeReplaySource.scala` prints `1`.
+- Spec criterion 3 queue adapter: `grep -c 'QueueRawConsumer' pipelines/enrichment/src/main/scala/newspipe/control/dependencyInjection/AppContainer.scala` prints `1`.

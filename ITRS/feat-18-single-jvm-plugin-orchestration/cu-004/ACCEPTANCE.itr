@@ -1,0 +1,5 @@
+# ACCEPTANCE: cu-004
+
+- Spec criterion 9 one stream with source and severity: `grep -c 'case class LogEvent' plugins/logger/src/main/scala/newspipe/logger/LogEvent.scala` prints `1` and `grep -c 'source: String, level: String' plugins/logger/src/main/scala/newspipe/logger/LogEvent.scala` prints `1`.
+- Spec criterion 10 persistence: `grep -c 'CREATE TABLE IF NOT EXISTS events' plugins/logger/src/main/scala/newspipe/logger/EventStore.scala` prints `1`.
+- Edge case concurrent SQLite writers: `grep -c 'newspipe-log-writer' plugins/logger/src/main/scala/newspipe/logger/EventStore.scala` prints `1`.

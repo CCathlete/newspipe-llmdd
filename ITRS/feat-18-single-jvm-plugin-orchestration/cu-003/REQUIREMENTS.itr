@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-003
+
+Publish the Spark runtime plugin. It owns the single SparkSession for the whole orchestrator JVM, fixes local[N] parallelism, shuffle partitions and driver memory, and exposes the session only through the contract's SessionProvider port. Requesting the session twice returns the same instance.

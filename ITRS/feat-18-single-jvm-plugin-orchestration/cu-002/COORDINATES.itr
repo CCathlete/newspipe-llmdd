@@ -1,0 +1,7 @@
+# COORDINATES: cu-002
+
+FILE.plugins/queue/project/build.properties (creation)
+FILE.plugins/queue/build.sbt (creation)
+FILE.plugins/queue/src/main/scala/newspipe/queue/InProcessQueue.scala (creation)
+FILE.plugins/queue/src/test/scala/newspipe/queue/InProcessQueueSpec.scala (creation)
+FILE.plugins/runtime-contract/src/main/scala/newspipe/contract/RuntimeContract.scala (dependency, read-only)

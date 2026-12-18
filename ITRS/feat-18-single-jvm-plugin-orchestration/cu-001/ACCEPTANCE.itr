@@ -1,0 +1,4 @@
+# ACCEPTANCE: cu-001
+
+- Spec criterion 2 contract-only dependency: `grep -c 'newspipe-runtime-contract' plugins/runtime-contract/build.sbt` prints `1` and `grep -RIn 'spark\\|grpc\\|sqlite' plugins/runtime-contract/src/main` prints no lines.
+- Spec criterion 1 one context type: `grep -c 'RuntimeContext\\[S\\]' plugins/runtime-contract/src/main/scala/newspipe/contract/RuntimeContract.scala` prints `1`.

@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-009
+
+Rewrite the launcher for the single-JVM orchestrator. run starts exactly one child in orchestration/, up waits for object storage and sbt only, status reports infrastructure and the one orchestrator instead of Kafka topic counts and consumer offsets, and down stops that one process group. The file keeps the Python discipline: explicit annotations at first binding, no Any, slotted frozen dataclasses and monadic errors.

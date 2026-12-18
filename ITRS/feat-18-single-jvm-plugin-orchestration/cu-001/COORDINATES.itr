@@ -1,0 +1,6 @@
+# COORDINATES: cu-001
+
+FILE.plugins/runtime-contract/project/build.properties (creation)
+FILE.plugins/runtime-contract/build.sbt (creation)
+FILE.plugins/runtime-contract/src/main/scala/newspipe/contract/RuntimeContract.scala (creation)
+FILE.plugins/runtime-contract/src/test/scala/newspipe/contract/RuntimeContractSpec.scala (creation)

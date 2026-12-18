@@ -1,0 +1,4 @@
+# ACCEPTANCE: cu-003
+
+- Spec criterion 1 one Spark session: `grep -c 'local\[' plugins/spark-runtime/src/main/scala/newspipe/runtime/spark/SparkRuntime.scala` prints `1` and `grep -c 'local\[\*\]' plugins/spark-runtime/src/main/scala/newspipe/runtime/spark/SparkRuntime.scala` prints `0` (grep -c still exits 1 on zero matches, so the check uses `! grep -q`).
+- Spec criterion 4 bounded memory: `grep -c 'spark.driver.memory' plugins/spark-runtime/src/main/scala/newspipe/runtime/spark/SparkRuntime.scala` prints `1`.

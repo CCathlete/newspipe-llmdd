@@ -1,0 +1,25 @@
+# CU-ID: legend
+# CU-TYPE: LegendCU
+# TIMESTAMP: 2026-12-18T23:33:23.756129554Z
+# DTR-COORDINATES: 
+
+Legend for feat-18-single-jvm-plugin-orchestration.
+
+CU IDs: arch, legend, cu-001 through cu-010.
+
+WAVE ORDER: wave 1 cu-001, cu-002, cu-003; wave 2 cu-004, cu-006, cu-007; wave 3 cu-005; wave 4 cu-008; wave 5 cu-009; wave 6 cu-010. CUs in one wave touch disjoint files.
+
+SECTIONS: REQUIREMENTS (what the CU delivers), COORDINATES (exact DTR keys, an absent key means creation), IMPLEMENTATION_STEPS (numbered, fenced, proved), ACCEPTANCE (spec criteria with commands and expected results).
+
+PLUGIN ARTIFACTS: newspipe-runtime-contract, newspipe-queue, newspipe-spark-runtime and newspipe-logger, each published locally by sbt with version 0.1.0 from its own build under plugins/<name>/.
+
+PIPELINE ARTIFACTS: newspipe-ingestion and newspipe-enrichment stay at 0.2.0-SNAPSHOT and depend only on newspipe-runtime-contract.
+
+STATUS values: COMPLETED, BLOCKED, ESCALATED. SEVERITY values: CRITICAL, MAJOR, MINOR, TRIVIAL.
+
+Prove: a command under each step; a step without a passing Prove is not done.
+
+Do NOT touch: an explicit per-step list; violating it is a CRITICAL finding.
+
+Stop when: the step's Prove command has the stated output and the named next CU owns the remainder.
+

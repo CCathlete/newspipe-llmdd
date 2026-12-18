@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-005
+
+Complete the logger plugin with the console renderer and the probe client. The renderer prints colorful animated frames on a terminal and plain lines when piped. The probe is the pipeline-facing LogProbe: a bounded buffer with drop-oldest policy, an exposed dropped counter, a background sender and a stderr fallback when delivery fails.

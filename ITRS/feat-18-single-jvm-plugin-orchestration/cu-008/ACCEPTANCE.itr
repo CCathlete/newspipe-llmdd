@@ -1,0 +1,6 @@
+# ACCEPTANCE: cu-008
+
+- Spec criterion 1 one JVM and one Spark session: `grep -c 'newFixedThreadPool' orchestration/src/main/scala/newspipe/orchestration/Orchestrator.scala` prints `1` and `grep -Rc 'SparkSession.builder' plugins/spark-runtime/src/main orchestration/src/main` reports the builder only in plugins/spark-runtime.
+- Spec criterion 12 logger lifecycle: `grep -c 'server.close()' orchestration/src/main/scala/newspipe/orchestration/Orchestrator.scala` prints `1`.
+- Spec criterion 7 clean exit: `grep -c 'workers.shutdownNow()' orchestration/src/main/scala/newspipe/orchestration/Orchestrator.scala` prints `1`.
+- Spec criterion 4 bounded pool: `grep -c 'workerThreads' orchestration/src/main/scala/newspipe/orchestration/Orchestrator.scala` prints `2`.

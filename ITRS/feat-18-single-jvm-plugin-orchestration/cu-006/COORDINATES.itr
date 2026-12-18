@@ -1,0 +1,15 @@
+# COORDINATES: cu-006
+
+FILE.pipelines/ingestion/build.sbt (replacement)
+FILE.pipelines/ingestion/src/main/scala/newspipe/application/ports/Ports.scala (replacement)
+FILE.pipelines/ingestion/src/main/scala/newspipe/infrastructure/message-queue/QueueRawPublisher.scala (creation)
+FILE.pipelines/ingestion/src/main/scala/newspipe/control/dependencyInjection/AppContainer.scala (replacement)
+FILE.pipelines/ingestion/src/main/scala/newspipe/plugin/IngestionPlugin.scala (creation)
+FILE.pipelines/ingestion/src/main/scala/newspipe/control/entryPoint/Main.scala (deletion)
+FILE.pipelines/ingestion/src/main/scala/newspipe/infrastructure/message-queue/KafkaRawPublisher.scala (deletion)
+FILE.pipelines/ingestion/src/main/scala/newspipe/infrastructure/message-queue/KafkaReadinessProbe.scala (deletion)
+FILE.pipelines/ingestion/src/main/scala/newspipe/infrastructure/env/Env.scala (replacement)
+FILE.pipelines/ingestion/src/test/scala/newspipe/EnvPrecedenceSpec.scala (replacement)
+FILE.conf/ingestion.conf (replacement)
+TYPE.pipelines.ingestion.src.main.scala.newspipe.application.ports.Ports.scala.RawPublisher (kept)
+TYPE.pipelines.ingestion.src.main.scala.newspipe.infrastructure.env.Env.scala.Env (kept)

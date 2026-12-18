@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-006
+
+Turn ingestion into an independent plugin package. It depends only on newspipe-runtime-contract, publishes RssItems through the Queue port instead of Kafka, receives the single SparkSession through RuntimeContext, drops Kafka from its build, config, readiness and adapters, and exposes an IngestionPlugin for the orchestrator.

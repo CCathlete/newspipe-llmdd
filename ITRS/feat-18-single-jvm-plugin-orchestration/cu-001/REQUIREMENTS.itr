@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-001
+
+Publish the zero-dependency runtime contract that every pipeline and runtime plugin compiles against. It carries the plugin lifecycle, the generic runtime context, the queue port, the session provider port, the log probe port, the settings value object and the log level enum. No Spark, gRPC, JDBC, HTTP or config library appears in this package.

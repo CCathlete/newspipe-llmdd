@@ -1,0 +1,11 @@
+# ACCEPTANCE: cu-010
+
+- Spec criterion 1 one JVM and one Spark session: `bash scripts/verify-feat-18.sh` prints `PASS: feat-18 static checks`, and the live probe `scripts/newspipe run both` followed by `pgrep -fc 'newspipe-orchestration'` prints `1`.
+- Spec criterion 2 independent pipeline packages: `! grep -q 'newspipe-enrichment' pipelines/ingestion/build.sbt` exits 0 and `! grep -q 'newspipe-ingestion' pipelines/enrichment/build.sbt` exits 0.
+- Spec criterion 5 no Kafka in runtime path or status: `! grep -RIn -i 'kafka' pipelines/ingestion/src/main pipelines/enrichment/src/main conf plugins orchestration/src/main scripts/newspipe` exits 0.
+- Spec criterion 6 replay: `cd pipelines/enrichment && sbt "testOnly newspipe.ReplaySpec"` prints `All tests passed`.
+- Spec criterion 7 clean down: `scripts/newspipe down` prints `stopped 1 orchestrator process(es)` and `pgrep -fc 'newspipe-orchestration'` prints `0`.
+- Spec criterion 9 one console stream: `scripts/newspipe run both` shows ingestion and enrichment lines with their source names, and `sqlite3 target/logs/newspipe-events.db 'SELECT COUNT(*) FROM events'` is greater than `0`.
+- Spec criterion 10 renderer: a pseudo-terminal run shows ANSI color, and `scripts/newspipe run both | cat` contains no escape byte.
+- Spec criterion 11 probe resilience: with the logger port closed the pipelines keep polling and the console shows `log fallback`, and a flood prints a non-zero dropped counter.
+- Spec criterion 8 pipeline suites: `cd pipelines/ingestion && sbt test` and `cd pipelines/enrichment && sbt test` both print `All tests passed`.

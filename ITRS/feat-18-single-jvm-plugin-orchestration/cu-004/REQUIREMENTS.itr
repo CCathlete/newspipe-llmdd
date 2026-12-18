@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-004
+
+Publish the central logger server. It receives structured events from every plugin over gRPC, assigns one global sequence, persists every accepted event through a single SQLite writer thread and forwards accepted events to a rendering sink. The transport is grpc-java with a JSON marshaller, so no protobuf code generation is part of the build.

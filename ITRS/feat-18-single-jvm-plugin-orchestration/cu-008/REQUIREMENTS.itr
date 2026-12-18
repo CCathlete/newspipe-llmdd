@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-008
+
+Create the single-JVM orchestration module that replaces app/host. It builds the runtime plugins, registers the pipeline plugins in one explicit registry, runs every selected pipeline loop concurrently on a bounded pool, isolates a failing loop, and owns the lifecycle of the logger, the probe, the queue and the one Spark session.

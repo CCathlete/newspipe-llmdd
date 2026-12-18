@@ -1,0 +1,9 @@
+# COORDINATES: cu-009
+
+FILE.scripts/newspipe (replacement)
+TYPE.scripts.newspipe.class OpsPort (kept)
+TYPE.scripts.newspipe.class SubprocessOps (kept)
+TYPE.scripts.newspipe.class ReadinessReport (kept)
+TYPE.scripts.newspipe.class StatusReport (kept)
+TYPE.scripts.newspipe.class GroupOffset (removed)
+FILE.orchestration/src/main/scala/newspipe/orchestration/Main.scala (child started by this launcher)

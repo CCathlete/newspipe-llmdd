@@ -1,0 +1,11 @@
+# COORDINATES: cu-008
+
+FILE.orchestration/project/build.properties (creation)
+FILE.orchestration/build.sbt (creation)
+FILE.orchestration/src/main/scala/newspipe/orchestration/PluginRegistry.scala (creation)
+FILE.orchestration/src/main/scala/newspipe/orchestration/Orchestrator.scala (creation)
+FILE.orchestration/src/main/scala/newspipe/orchestration/Main.scala (creation)
+FILE.orchestration/src/test/scala/newspipe/orchestration/PluginRegistrySpec.scala (creation)
+FILE.scripts/newspipe (starts this Main, changed by cu-009)
+FILE.pipelines/ingestion/src/main/scala/newspipe/control/dependencyInjection/AppContainer.scala (consumer of RuntimeContext)
+FILE.pipelines/enrichment/src/main/scala/newspipe/control/dependencyInjection/AppContainer.scala (consumer of RuntimeContext)

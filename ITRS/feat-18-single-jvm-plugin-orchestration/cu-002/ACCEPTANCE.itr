@@ -1,0 +1,4 @@
+# ACCEPTANCE: cu-002
+
+- Spec criterion 3 queue is a port: `grep -c 'trait Queue' plugins/runtime-contract/src/main/scala/newspipe/contract/RuntimeContract.scala` prints `1` and `grep -c 'extends Queue' plugins/queue/src/main/scala/newspipe/queue/InProcessQueue.scala` prints `1`.
+- Spec criterion 5 bounded queue: `grep -c 'ArrayBlockingQueue' plugins/queue/src/main/scala/newspipe/queue/InProcessQueue.scala` prints `2`.

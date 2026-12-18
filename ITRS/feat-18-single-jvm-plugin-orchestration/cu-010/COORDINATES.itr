@@ -1,0 +1,8 @@
+# COORDINATES: cu-010
+
+FILE.pipelines/enrichment/src/test/scala/newspipe/ReplaySpec.scala (creation)
+FILE.scripts/verify-feat-18.sh (creation)
+FILE.pipelines/enrichment/src/main/scala/newspipe/infrastructure/queue/ReplayingRawConsumer.scala (subject, read-only)
+FILE.scripts/newspipe (subject, read-only)
+FILE.conf/ingestion.conf (subject, read-only)
+FILE.conf/enrichment.conf (subject, read-only)

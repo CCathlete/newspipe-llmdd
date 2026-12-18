@@ -1,0 +1,8 @@
+[
+  {"wave": 1, "description": "Runtime foundation: contract ports, modular queue, bounded Spark runtime; disjoint package files.", "cus": ["cu-001", "cu-002", "cu-003"]},
+  {"wave": 2, "description": "Logger core plus migration of ingestion and enrichment onto the contract; disjoint files across the three CUs.", "cus": ["cu-004", "cu-006", "cu-007"]},
+  {"wave": 3, "description": "Logger probe client and animated/plain console renderer on top of the logger core.", "cus": ["cu-005"]},
+  {"wave": 4, "description": "Orchestration composition root: one JVM, explicit plugin registry, bounded concurrent loops, lifecycle.", "cus": ["cu-008"]},
+  {"wave": 5, "description": "Launcher rewritten for one orchestrator child and Kafka-free status.", "cus": ["cu-009"]},
+  {"wave": 6, "description": "Replay proof and the static/live verification gate for the whole feature.", "cus": ["cu-010"]}
+]

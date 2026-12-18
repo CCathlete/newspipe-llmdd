@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-002
+
+Publish the queue plugin. It owns the Queue port usage and the lean in-process bounded adapter: a fixed-capacity ring with a timed offer for backpressure, FIFO polling and a commit that is a no-op. A Kafka adapter can later live in this plugin's infrastructure layer without changing a pipeline.

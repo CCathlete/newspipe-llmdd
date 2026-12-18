@@ -1,0 +1,6 @@
+# ACCEPTANCE: cu-006
+
+- Spec criterion 2 contract-only pipeline dependency: `grep -c 'newspipe-runtime-contract' pipelines/ingestion/build.sbt` prints `1` and `! grep -q 'newspipe-enrichment' pipelines/ingestion/build.sbt` exits 0.
+- Spec criterion 5 no Kafka in the runtime path: `! grep -RIn -i 'kafka' pipelines/ingestion/src/main conf/ingestion.conf` exits 0.
+- Spec criterion 1 single session: `grep -c 'context.sessions.session()' pipelines/ingestion/src/main/scala/newspipe/control/dependencyInjection/AppContainer.scala` prints `1` and `! grep -q 'SparkSession.builder' pipelines/ingestion/src/main/scala/newspipe/control/dependencyInjection/AppContainer.scala` exits 0.
+- Spec criterion 3 queue adapter: `grep -c 'QueueRawPublisher' pipelines/ingestion/src/main/scala/newspipe/control/dependencyInjection/AppContainer.scala` prints `1`.

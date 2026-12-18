@@ -1,0 +1,4 @@
+# ACCEPTANCE: cu-005
+
+- Spec criterion 10 animated on a terminal, plain when piped: `grep -c 'animated = terminal' plugins/logger/src/main/scala/newspipe/logger/ConsoleRenderer.scala` prints `1` and `grep -c 'no ANSI escapes' plugins/logger/src/test/scala/newspipe/logger/ConsoleRendererSpec.scala` prints `1`.
+- Spec criterion 11 non-blocking probe with drop counter and stderr fallback: `grep -c 'droppedCount.incrementAndGet' plugins/logger/src/main/scala/newspipe/logger/LoggerProbe.scala` prints `1` and `grep -c 'log fallback' plugins/logger/src/main/scala/newspipe/logger/LoggerProbe.scala` prints `1`.
