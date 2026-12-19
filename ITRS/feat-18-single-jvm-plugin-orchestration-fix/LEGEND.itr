@@ -1,0 +1,25 @@
+# CU-ID: legend
+# CU-TYPE: LegendCU
+# TIMESTAMP: 2026-12-19T11:34:00.111178024Z
+# DTR-COORDINATES: 
+
+Legend for the feat-18 corrective fix cycle.
+
+CU IDs: arch, legend, cu-001 through cu-006.
+
+WAVE ORDER: one CU per wave. wave 1 cu-001; wave 2 cu-002; wave 3 cu-003; wave 4 cu-004; wave 5 cu-005; wave 6 cu-006. cu-001 and cu-002 share orchestration/build.sbt, so they never share a wave.
+
+FIX CYCLE: cu-001 restores S3A (hadoop-aws Provided) on the orchestrator classpath. cu-002 adds sbt-assembly and the Scala command model. cu-003 boots the selected run mode. cu-004 ports the launcher infrastructure into an InfraPort adapter over a ProcessRunner port. cu-005 dispatches in Main and deletes the Python launcher. cu-006 adds the specs.
+
+LAUNCHER: cu-005 deletes scripts/newspipe; for this fix cycle the newspipe CLI is the orchestration assembly jar with the run and infra subcommands.
+
+SECTIONS: REQUIREMENTS (what the CU delivers), COORDINATES (exact DTR keys, an absent key means creation), IMPLEMENTATION_STEPS (numbered, fenced, proved), ACCEPTANCE (spec criteria with commands and expected results).
+
+STATUS values: COMPLETED, BLOCKED, ESCALATED. SEVERITY values: CRITICAL, MAJOR, MINOR, TRIVIAL.
+
+Prove: a command under each step; a step without a passing Prove is not done.
+
+Do NOT touch: an explicit per-step list; violating it is a CRITICAL finding.
+
+Stop when: the step's Prove command has the stated output and the named next CU owns the remainder.
+

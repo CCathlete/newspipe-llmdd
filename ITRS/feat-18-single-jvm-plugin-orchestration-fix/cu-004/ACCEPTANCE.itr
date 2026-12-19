@@ -1,0 +1,6 @@
+# ACCEPTANCE: cu-004
+
+- Infra actions exist exactly as specified: `grep -c 'def up' orchestration/src/main/scala/newspipe/orchestration/infra/InfraPort.scala` prints `1`, `grep -c 'def down' orchestration/src/main/scala/newspipe/orchestration/infra/InfraPort.scala` prints `1` and `grep -c 'def status' orchestration/src/main/scala/newspipe/orchestration/infra/InfraPort.scala` prints `1`.
+- Process execution sits behind a port: `grep -c 'runner: ProcessRunner' orchestration/src/main/scala/newspipe/orchestration/infra/SubprocessInfra.scala` prints `1`.
+- Kafka is absent: `grep -RIn 'kafka' orchestration/src/main` prints no lines.
+- Spec criterion 4 readiness keeps the object store: `grep -c 'rustfs' orchestration/src/main/scala/newspipe/orchestration/infra/SubprocessInfra.scala` prints `2`.

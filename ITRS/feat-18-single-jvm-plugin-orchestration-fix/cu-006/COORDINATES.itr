@@ -1,0 +1,5 @@
+# COORDINATES: cu-006
+
+FILE.orchestration/src/test/scala/newspipe/orchestration/cli/CommandSpec.scala (creation)
+FILE.orchestration/src/test/scala/newspipe/orchestration/infra/SubprocessInfraSpec.scala (creation)
+FILE.plugins/logger/src/test/scala/newspipe/logger/ConsoleRendererSpec.scala (modify)

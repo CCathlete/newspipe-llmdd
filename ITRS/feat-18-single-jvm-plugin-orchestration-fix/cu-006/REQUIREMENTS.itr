@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-006
+
+Prove the CLI parser, the run-selection mapping, the infra adapter with a fake ProcessRunner and the renderer detection. Existing tests stay intact; the new specs only append cases.

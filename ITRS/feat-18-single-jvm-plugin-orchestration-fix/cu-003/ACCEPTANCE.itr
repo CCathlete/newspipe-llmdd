@@ -1,0 +1,5 @@
+# ACCEPTANCE: cu-003
+
+- Run selections are the three subcommands: `grep -c 'selection.pluginNames' orchestration/src/main/scala/newspipe/orchestration/RunMode.scala` prints `1`.
+- Spec criterion 1 one Spark session and one queue: RunMode constructs exactly one Orchestrator, which owns the SparkRuntime and the InProcessQueue.
+- Spec criterion 5 bounded resources: `grep -c 'queueCapacity = 1024' orchestration/src/main/scala/newspipe/orchestration/RunMode.scala` prints `1`.

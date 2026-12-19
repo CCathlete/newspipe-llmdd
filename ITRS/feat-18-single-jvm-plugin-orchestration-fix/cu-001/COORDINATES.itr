@@ -1,0 +1,5 @@
+# COORDINATES: cu-001
+
+FILE.orchestration/build.sbt (modify)
+FILE.pipelines/ingestion/build.sbt (read-only reference)
+FILE.pipelines/enrichment/build.sbt (read-only reference)

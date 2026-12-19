@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-002
+
+Make the orchestration build a single self-contained jar and introduce the Scala command model the jar dispatches: `newspipe run <ingestion|enrichment|all>` and `newspipe infra <up|down|status>`. Parsing is pure and returns Either errors. Assembly takes its classpath from Compile so the Provided Spark and hadoop-aws jars are shipped.

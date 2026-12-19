@@ -1,0 +1,5 @@
+# COORDINATES: cu-003
+
+FILE.orchestration/src/main/scala/newspipe/orchestration/RunMode.scala (creation)
+FILE.orchestration/src/main/scala/newspipe/orchestration/Orchestrator.scala (read-only)
+FILE.orchestration/src/main/scala/newspipe/orchestration/PluginRegistry.scala (read-only)

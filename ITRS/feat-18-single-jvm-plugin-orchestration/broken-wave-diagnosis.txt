@@ -1,0 +1,38 @@
+feat-18 broken-wave diagnosis (2026-12-19)
+
+REPORTED STATE
+- scripts/newspipe run both starts one orchestrator (confirming the single-JVM design).
+- Source scan works: "[ingestion] source scan: candidates=10 usable=9".
+- Then: "[ingestion] poll iteration failed: java.lang.ClassNotFoundException:
+  Class org.apache.hadoop.fs.s3a.S3AFileSystem not found".
+- No animated logger output.
+
+BREAK 1 -> CU -> EVIDENCE (S3A)
+- hadoop-aws 3.3.4 % Provided is declared in pipelines/ingestion/build.sbt:25 and
+  pipelines/enrichment/build.sbt:26, but NOT in orchestration/build.sbt
+  (grep hadoop-aws: only the two pipeline builds).
+- The orchestrator owns the one Spark session and runtime classpath now, so the
+  Provided S3A jars the pipelines used to get from their own sbt run classpath are
+  absent. The Bronze sink needs s3a:// for RustFS.
+- Classification: design defect in the orchestration CU content (the dependency
+  move was not specified), not a coder deviation.
+
+BREAK 2 -> CU -> EVIDENCE (animations)
+- ConsoleRenderer.detect sets animated = console.isDefined
+  (plugins/logger/src/main/scala/newspipe/logger/ConsoleRenderer.scala:8-11).
+- scripts/newspipe relays the child through pipes, so java.io.Console is None in
+  the orchestrator: plain output by design, with no environment override.
+- Classification: design defect in the logger CU content (interactive launcher
+  needs an explicit animation override when its own stdout is a TTY).
+
+ROOT-CAUSE HYPOTHESIS
+Still broken because the single-JVM orchestration moved the pipelines into one
+build without moving their runtime-only (Provided) dependencies, and the logger's
+TTY detection has no override for a piped-but-interactive launcher.
+
+FIX DRAFT
+.LLMDD/ITRS/feat-18-single-jvm-plugin-orchestration.fix.batch.json
+- cu-001: declare hadoop-aws (Provided) in orchestration/build.sbt and verify S3A
+  loads at runtime.
+- cu-002: add NEWSPIPE_LOG_ANIMATE override to RendererConfig.detect plus the
+  launcher setting it when its stdout is a TTY, with specs.

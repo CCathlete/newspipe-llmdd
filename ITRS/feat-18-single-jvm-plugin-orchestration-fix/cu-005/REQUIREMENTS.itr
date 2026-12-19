@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-005
+
+Wire the parsed commands in Main: run records the pipeline state, boots the selected run mode and clears the state on exit; infra dispatches up, down and status to InfraPort and prints the report. Delete the Python launcher scripts/newspipe so the assembly jar is the whole newspipe CLI.

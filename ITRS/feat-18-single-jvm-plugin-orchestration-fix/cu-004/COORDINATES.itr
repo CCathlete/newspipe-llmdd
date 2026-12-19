@@ -1,0 +1,6 @@
+# COORDINATES: cu-004
+
+FILE.orchestration/src/main/scala/newspipe/orchestration/infra/ProcessRunner.scala (creation)
+FILE.orchestration/src/main/scala/newspipe/orchestration/infra/JvmProcessRunner.scala (creation)
+FILE.orchestration/src/main/scala/newspipe/orchestration/infra/InfraPort.scala (creation)
+FILE.orchestration/src/main/scala/newspipe/orchestration/infra/SubprocessInfra.scala (creation)

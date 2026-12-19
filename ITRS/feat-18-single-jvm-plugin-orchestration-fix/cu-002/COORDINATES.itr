@@ -1,0 +1,6 @@
+# COORDINATES: cu-002
+
+FILE.orchestration/project/plugins.sbt (creation)
+FILE.orchestration/build.sbt (modify)
+FILE.orchestration/src/main/scala/newspipe/orchestration/cli/RunSelection.scala (creation)
+FILE.orchestration/src/main/scala/newspipe/orchestration/cli/Command.scala (creation)

@@ -1,0 +1,5 @@
+# ACCEPTANCE: cu-001
+
+- Break 1 of the broken-wave diagnosis (S3A on the orchestrator classpath): `cd orchestration && sbt -batch "show Compile / fullClasspath" | grep -c hadoop-aws` prints `1`.
+- Dependency parity with the pipelines: `grep -c 'hadoop-aws' orchestration/build.sbt` prints `1`, `grep -c 'hadoop-aws' pipelines/ingestion/build.sbt` prints `1` and `grep -c 'hadoop-aws' pipelines/enrichment/build.sbt` prints `1`.
+- Spec criterion 1 one JVM owns the runtime: the orchestrator hosts both pipelines and is the only module that carries the Provided S3A jar for them.

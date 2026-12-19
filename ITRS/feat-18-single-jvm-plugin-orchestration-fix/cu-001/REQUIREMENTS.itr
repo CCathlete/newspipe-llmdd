@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-001
+
+Restore S3A on the orchestrator runtime classpath. feat-18 moved both pipelines into one JVM owned by orchestration, but hadoop-aws stayed a Provided dependency of the pipeline builds only, so the Bronze RustFS sink fails at poll time with ClassNotFoundException: org.apache.hadoop.fs.s3a.S3AFileSystem. Declare the same Provided dependency in the orchestration build so the orchestrator JVM sees it, keeping the scope identical to the pipelines.

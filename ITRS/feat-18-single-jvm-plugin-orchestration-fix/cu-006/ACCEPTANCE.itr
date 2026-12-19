@@ -1,0 +1,6 @@
+# ACCEPTANCE: cu-006
+
+- Spec criterion 8 both test suites pass: `cd orchestration && sbt -batch test` ends with `[info] All tests passed` and `cd plugins/logger && sbt -batch test` ends with `[info] All tests passed`.
+- Spec criterion 10 renderer degrades when piped: the new detect cases assert `animated == false` and `color == false` without a console.
+- Parser coverage for every subcommand: `grep -c 'Command.parse' orchestration/src/test/scala/newspipe/orchestration/cli/CommandSpec.scala` prints `10`.
+- Fake process runner instead of real Terraform: `grep -c 'RecordingRunner' orchestration/src/test/scala/newspipe/orchestration/infra/SubprocessInfraSpec.scala` prints `6`.

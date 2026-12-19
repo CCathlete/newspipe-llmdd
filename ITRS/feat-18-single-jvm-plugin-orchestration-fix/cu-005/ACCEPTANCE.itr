@@ -1,0 +1,6 @@
+# ACCEPTANCE: cu-005
+
+- Spec criterion 1 single JVM: `cd orchestration && sbt -batch assembly` ends with `[success]` and `unzip -l target/newspipe-orchestrator.jar | grep -c 'newspipe/orchestration/Main.class'` prints `1`.
+- Break 1 of the broken-wave diagnosis (S3A in the fat jar): `unzip -l orchestration/target/newspipe-orchestrator.jar | grep -c 'S3AFileSystem.class'` prints `1`.
+- The Python launcher is gone: `test ! -e scripts/newspipe` exits 0.
+- CLI usage: `java -jar orchestration/target/newspipe-orchestrator.jar` exits 2 and prints `usage: newspipe run <ingestion|enrichment|all> | newspipe infra <up|down|status>`.

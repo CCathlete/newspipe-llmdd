@@ -1,0 +1,5 @@
+# ACCEPTANCE: cu-002
+
+- Subcommands exist exactly as specified: `grep -c 'case List("run", selection)' orchestration/src/main/scala/newspipe/orchestration/cli/Command.scala` prints `1` and `grep -c 'case List("infra", action)' orchestration/src/main/scala/newspipe/orchestration/cli/Command.scala` prints `1`.
+- Spec criterion 1 single JVM: `grep -c 'assembly / mainClass' orchestration/build.sbt` prints `1` with `newspipe.orchestration.Main` as the only entry point.
+- Provided jars ship in the fat jar: `grep -c 'assembly / fullClasspath' orchestration/build.sbt` prints `1`.

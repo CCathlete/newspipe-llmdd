@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-004
+
+Port the infrastructure operations of the Python launcher into the orchestration module behind a port. InfraPort exposes up, down, status, record and clear; SubprocessInfra implements it over a ProcessRunner port, so process execution is an infrastructure adapter and can be faked in specs. Object-store reachability is the RustFS health endpoint and the launcher state file keeps pipeline pid, plugins and last poll. Kafka readiness, consumer groups and offsets do not exist.

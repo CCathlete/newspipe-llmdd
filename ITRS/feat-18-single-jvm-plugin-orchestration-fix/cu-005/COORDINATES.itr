@@ -1,0 +1,4 @@
+# COORDINATES: cu-005
+
+FILE.orchestration/src/main/scala/newspipe/orchestration/Main.scala (modify)
+FILE.scripts/newspipe (delete)

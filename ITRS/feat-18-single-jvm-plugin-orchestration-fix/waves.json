@@ -1,0 +1,8 @@
+[
+  {"wave": 1, "description": "hadoop-aws (Provided) on the orchestrator classpath.", "cus": ["cu-001"]},
+  {"wave": 2, "description": "sbt-assembly plus the Scala command model (run / infra parsing).", "cus": ["cu-002"]},
+  {"wave": 3, "description": "Run modes boot the selected plugins in the one JVM.", "cus": ["cu-003"]},
+  {"wave": 4, "description": "Infra port and adapter: Terraform, RustFS reachability, pipeline state.", "cus": ["cu-004"]},
+  {"wave": 5, "description": "Main dispatch and deletion of scripts/newspipe.", "cus": ["cu-005"]},
+  {"wave": 6, "description": "Specs: parser, infra adapter with a fake runner, renderer detection.", "cus": ["cu-006"]}
+]
