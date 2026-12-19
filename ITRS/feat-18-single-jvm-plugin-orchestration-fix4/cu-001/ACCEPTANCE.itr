@@ -1,0 +1,4 @@
+# ACCEPTANCE: cu-001
+
+- `cd orchestration && sbt assembly` then `head -3 ~/.local/bin/newspipe` prints `exec java -Dlogback.configurationFile=.../conf/logback.xml -jar ...`.
+- Designer-run: `newspipe run all` prints the animated logger line without the Spark/netty/gRPC DEBUG flood.

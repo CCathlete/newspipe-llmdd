@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-001
+
+The installed `newspipe` launcher must load the repository logback configuration so the console is not flooded with third-party DEBUG output and the animated renderer is visible. Today the generated launcher execs plain `java -jar`, the assembly embeds no logback.xml, and logback defaults to DEBUG; conf/logback.xml (root WARN) is never read.

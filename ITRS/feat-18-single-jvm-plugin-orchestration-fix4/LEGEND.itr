@@ -1,0 +1,18 @@
+# CU-ID: legend
+# CU-TYPE: LegendCU
+# TIMESTAMP: 2026-12-19T22:04:52.792162335Z
+# DTR-COORDINATES: 
+
+Legend for the feat-18 logback fix cycle.
+
+CU IDs: cu-001 (launcher loads conf/logback.xml).
+
+SECTIONS: REQUIREMENTS, COORDINATES, IMPLEMENTATION_STEPS, ACCEPTANCE.
+
+STATUS values: COMPLETED, BLOCKED, ESCALATED. SEVERITY values: CRITICAL, MAJOR, MINOR, TRIVIAL.
+
+Prove: a command under each step; a step without a passing Prove is not done.
+
+Do NOT touch: an explicit per-step list; violating it is a CRITICAL finding.
+
+Stop when: the step's Prove command has the stated output.

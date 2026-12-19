@@ -1,0 +1,12 @@
+{
+  "id": "H-RUN-FAILURE-DIAGNOSIS",
+  "statement": "The observed console failure at FILE.conf/logback.xml, FILE.orchestration/build.sbt and FILE.pipelines/enrichment/src/main/scala/newspipe/control/dependencyInjection/AppContainer.scala is caused by the orchestration jar running without the repository logback configuration, so third-party DEBUG output floods the console and non-fatal S3A metrics warnings read as crashes; the S3A credentials are applied before the Bronze replay read.",
+  "dtr_coordinates": [
+    "FILE.conf/logback.xml",
+    "FILE.orchestration/build.sbt",
+    "FILE.pipelines/enrichment/src/main/scala/newspipe/control/dependencyInjection/AppContainer.scala"
+  ],
+  "gate_probability_for_correctness": 0.85,
+  "prior": 0.8,
+  "justification": "Evidence: the installed launcher passes no -Dlogback.configurationFile; conf/logback.xml is at root WARN; the assembly jar embeds no logback.xml, so logback defaults to DEBUG and Spark/netty/grpc/hadoop emit the flood; AppContainer applies S3AConfiguration on lines 21 before BronzeReplaySource on line 23, so the earlier credential crash is addressed. The pasted stack traces are hadoop metrics ConfigurationException warnings, not fatal errors."
+}
