@@ -1,0 +1,38 @@
+feat-18 broken-wave diagnosis, fix3 cycle (2026-12-19)
+
+REPORTED STATE
+- `newspipe run all` crashes during EnrichmentPlugin startup:
+  BronzeReplaySource.load -> Delta read of s3a://lakehouse
+  -> S3A credential failure (AppContainer.<init>, EnrichmentPlugin.run).
+- No animated logger output.
+
+BREAK 1 -> CU -> EVIDENCE (S3A credentials)
+- Stack: BronzeReplaySource.scala:12/17 <- AppContainer.scala:20 <- EnrichmentPlugin.scala:20.
+- S3A logs: "SimpleAWSCredentialsProvider: No AWS credentials in the Hadoop configuration",
+  "No credentials from TemporaryAWSCredentialsProvider", EnvironmentVariable provider empty.
+- plugins/spark-runtime/src/main/scala/newspipe/runtime/spark/SparkRuntime.scala contains NO
+  fs.s3a settings (grep 's3a|access' returns nothing).
+- The pre-plugin AppContainers set spark.hadoop.fs.s3a.endpoint / path.style.access /
+  access.key / secret.key on their own SparkSession builders. The shared SparkRuntime
+  dropped that configuration.
+- Classification: DESIGN defect in the spark-runtime CU content (missing S3A config step),
+  not a coder deviation.
+
+BREAK 2 -> CU -> EVIDENCE (no animations)
+- Orchestrator.scala:28 uses RendererConfig.detect(Option(System.console()), sys.env).
+- conf/logback.xml leaves org.apache.spark / io.netty / io.grpc at DEBUG, flooding the
+  terminal with plain lines that bypass the LoggerProbe; the animated status line is
+  overwritten and the run crashes before rendering settles.
+- Classification: DESIGN gap in the logger CU content (levels and routing), being
+  addressed by fix3 cu-003.
+
+ROOT-CAUSE HYPOTHESIS
+Still broken because the single shared SparkRuntime did not carry the S3A credentials and
+endpoint that each pipeline previously configured for itself, so the Bronze replay read
+fails before any enrichment or animation can run.
+
+FIX4 DRAFT NEEDED
+- cu-001: SparkRuntime applies fs.s3a.endpoint, fs.s3a.path.style.access,
+  fs.s3a.access.key and fs.s3a.secret.key from EnvConfig to the one SparkSession, with a
+  spec asserting the four config values on the session.
+- After fix3 cu-003 lands, re-check the animated renderer.
