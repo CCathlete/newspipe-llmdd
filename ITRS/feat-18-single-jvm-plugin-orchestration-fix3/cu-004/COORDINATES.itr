@@ -1,0 +1,6 @@
+# COORDINATES: cu-004
+
+FILE.plugins/spark-runtime/src/main/scala/newspipe/runtime/spark/S3AConfiguration.scala (creation)
+FILE.plugins/spark-runtime/src/test/scala/newspipe/runtime/spark/S3AConfigurationSpec.scala (creation)
+FILE.pipelines/ingestion/src/main/scala/newspipe/control/dependencyInjection/AppContainer.scala
+FILE.pipelines/enrichment/src/main/scala/newspipe/control/dependencyInjection/AppContainer.scala

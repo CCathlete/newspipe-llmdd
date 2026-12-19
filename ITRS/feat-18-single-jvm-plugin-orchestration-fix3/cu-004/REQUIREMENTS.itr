@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-004
+
+The shared Spark session must carry the RustFS S3A endpoint, path-style flag and credentials so every Delta read/write on s3a://lakehouse works from any plugin. Today `newspipe run all` crashes at enrichment startup in `BronzeReplaySource.load` with an S3A credential failure because `SparkRuntime` never sets `fs.s3a.*`. This CU adds one tested helper to the spark-runtime plugin and applies it from both pipeline containers before any S3A access.

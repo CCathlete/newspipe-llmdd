@@ -1,0 +1,5 @@
+# ACCEPTANCE: cu-004
+
+- Feature criteria 1 and 8: `cd plugins/spark-runtime && sbt "testOnly newspipe.runtime.spark.S3AConfigurationSpec"` prints `Tests: succeeded 2, failed 0`.
+- Regression: `cd pipelines/ingestion && sbt test` and `cd pipelines/enrichment && sbt test` print `All tests passed.`
+- Designer-run E2E: `newspipe run all` no longer fails with `NoAwsCredentialsException` on `s3a://lakehouse`.
