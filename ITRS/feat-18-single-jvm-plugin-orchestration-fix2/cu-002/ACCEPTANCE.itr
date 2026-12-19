@@ -1,0 +1,6 @@
+# ACCEPTANCE: cu-002
+
+- Phase "newspipe launcher installation" with an override directory: `bash scripts/check-newspipe-launcher.sh` prints `launcher spec: PASS` and exits 0.
+- The spec never touches the home directory: `grep -c 'mktemp -d' scripts/check-newspipe-launcher.sh` prints `1` and `grep -c 'NEWSPIPE_LAUNCHER_DIR' scripts/check-newspipe-launcher.sh` prints `1`.
+- The spec asserts the executable bit and the absolute jar path: `grep -c 'test -x "$launcher"' scripts/check-newspipe-launcher.sh` prints `1` and `grep -c 'jar_abs=' scripts/check-newspipe-launcher.sh` prints `1`.
+- The assembly artifact name is unchanged: `grep -c 'newspipe-orchestrator.jar' orchestration/build.sbt` prints `2`.

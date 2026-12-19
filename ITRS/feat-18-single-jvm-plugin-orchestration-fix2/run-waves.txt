@@ -1,0 +1,1 @@
+python3 .LLMDD/tools/run-waves.py --itr .LLMDD/ITRS/feat-18-single-jvm-plugin-orchestration-fix2 --app newspipe --waves .LLMDD/ITRS/feat-18-single-jvm-plugin-orchestration-fix2/waves.json

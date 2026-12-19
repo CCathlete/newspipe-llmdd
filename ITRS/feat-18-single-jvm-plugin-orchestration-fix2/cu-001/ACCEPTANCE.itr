@@ -1,0 +1,6 @@
+# ACCEPTANCE: cu-001
+
+- Phase "newspipe launcher installation" with an override directory: `cd orchestration && NEWSPIPE_LAUNCHER_DIR=/tmp/opencode/newspipe-launcher-check sbt -batch assembly` ends with `[success]` and `test -x /tmp/opencode/newspipe-launcher-check/newspipe` exits 0.
+- The launcher execs the absolute jar: `grep -Fqx "exec java -jar \"$(cd orchestration && pwd)/target/newspipe-orchestrator.jar\" \"\$@\"" /tmp/opencode/newspipe-launcher-check/newspipe` exits 0.
+- The default install directory is the home bin: `grep -c '"user.home"' orchestration/build.sbt` prints `1` and `grep -c '".local/bin"' orchestration/build.sbt` prints `1`.
+- The assembly artifact name is unchanged: `grep -c 'newspipe-orchestrator.jar' orchestration/build.sbt` prints `2`.

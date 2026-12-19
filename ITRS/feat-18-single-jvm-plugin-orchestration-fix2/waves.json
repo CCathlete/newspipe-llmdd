@@ -1,0 +1,4 @@
+[
+  {"wave": 1, "description": "sbt installLauncher task hooked into assembly.", "cus": ["cu-001"]},
+  {"wave": 2, "description": "Shell spec driving the task into a temp dir.", "cus": ["cu-002"]}
+]

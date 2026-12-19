@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-002
+
+The install logic lives in `orchestration/build.sbt`, the sbt build definition, which is not on the project test classpath, so it cannot be exercised by a ScalaTest unit test. This CU adds `scripts/check-newspipe-launcher.sh`, a shell spec that runs the `installLauncher` sbt task into a fresh temp directory through `NEWSPIPE_LAUNCHER_DIR` and asserts the generated script (shebang, absolute jar path, exec line) and the executable bit. It exits non-zero on any mismatch and prints `launcher spec: PASS` only when every assertion holds.

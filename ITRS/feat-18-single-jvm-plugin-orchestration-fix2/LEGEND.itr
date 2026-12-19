@@ -1,0 +1,25 @@
+# CU-ID: legend
+# CU-TYPE: LegendCU
+# TIMESTAMP: 2026-12-19T12:49:51.427573161Z
+# DTR-COORDINATES: 
+
+Legend for the feat-18 launcher-installation fix2 cycle.
+
+CU IDs: arch, legend, cu-001, cu-002.
+
+WAVE ORDER: one CU per wave. wave 1 cu-001; wave 2 cu-002. cu-001 edits orchestration/build.sbt and cu-002 reads it, so cu-002 runs after cu-001.
+
+FIX CYCLE: cu-001 adds the installLauncher sbt task and hooks it into assembly so every build installs ~/.local/bin/newspipe, with NEWSPIPE_LAUNCHER_DIR overriding the directory. cu-002 adds scripts/check-newspipe-launcher.sh, a shell spec that drives the task into a temp directory and asserts the script body and the executable bit.
+
+LAUNCHER: the launcher is a bash script that execs java -jar <absolute orchestrator jar> "$@"; the assembly artifact stays newspipe-orchestrator.jar.
+
+SECTIONS: REQUIREMENTS (what the CU delivers), COORDINATES (exact DTR keys, an absent key means creation), IMPLEMENTATION_STEPS (numbered, fenced, proved), ACCEPTANCE (spec criteria with commands and expected results).
+
+STATUS values: COMPLETED, BLOCKED, ESCALATED. SEVERITY values: CRITICAL, MAJOR, MINOR, TRIVIAL.
+
+Prove: a command under each step; a step without a passing Prove is not done.
+
+Do NOT touch: an explicit per-step list; violating it is a CRITICAL finding.
+
+Stop when: the step's Prove command has the stated output and the named next CU owns the remainder.
+

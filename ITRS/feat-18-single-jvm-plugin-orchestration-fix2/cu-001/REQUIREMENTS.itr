@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-001
+
+Install the `newspipe` launcher on every `sbt assembly` so a rebuilt orchestrator is immediately usable from PATH. The launcher is a bash script that execs `java -jar <absolute path to newspipe-orchestrator.jar> "$@"`, is written to `~/.local/bin/newspipe` by default, and is marked executable. `NEWSPIPE_LAUNCHER_DIR` overrides the install directory so tests never touch the home directory. The hook is proven to run on assembly without a task self-reference cycle: `assembly := assembly.dependsOn(installLauncher).value` extends the existing assembly task, and `installLauncher` reads only the `assembly / assemblyOutputPath` setting, never `assembly.value`.
