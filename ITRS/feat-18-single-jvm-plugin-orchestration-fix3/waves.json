@@ -1,0 +1,5 @@
+[
+  {"wave": 1, "description": "Launcher JVM opens so Spark starts under Java 21.", "cus": ["cu-001"]},
+  {"wave": 2, "description": "RustFS-only infra: up/down symmetry and retired services removed.", "cus": ["cu-002"]},
+  {"wave": 3, "description": "Visible animated logger output with pinned logback levels.", "cus": ["cu-003"]}
+]

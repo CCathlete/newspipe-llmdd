@@ -1,0 +1,7 @@
+# ACCEPTANCE: cu-002
+
+- `newspipe infra up` provisions only RustFS: `grep -c 'resource "docker_container"' ~/Repos/pipeline_infra/data_platform.tf` prints `2`.
+- No retired service container is declared: `grep -c -e 'docker_container" "airflow' -e 'docker_container" "kafka' -e 'docker_container" "trino' -e 'docker_container" "hive' -e 'docker_container" "postgres' -e 'docker_container" "sqlite' ~/Repos/pipeline_infra/data_platform.tf` prints `0`.
+- `newspipe infra down` targets only RustFS: `grep -c -- '-target=docker_container.rustfs' orchestration/src/main/scala/newspipe/orchestration/infra/SubprocessInfra.scala` prints `2`.
+- The adapter spec passes with the fake runner: `cd orchestration && sbt -batch 'testOnly newspipe.orchestration.infra.SubprocessInfraSpec'` ends with `[success]`.
+- Terraform was never run: the proves above are greps and one forked unit test.

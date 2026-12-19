@@ -1,0 +1,8 @@
+# ACCEPTANCE: cu-003
+
+- The console is not flooded: `grep -c 'level="WARN"' conf/logback.xml` prints `7` and `grep -c '<logger name="io.grpc"' conf/logback.xml` prints `1`.
+- The renderer animates only with a console: `grep -c 'detect with an attached console animates and colors' plugins/logger/src/test/scala/newspipe/logger/ConsoleRendererSpec.scala` prints `1` and `cd plugins/logger && sbt -batch 'testOnly newspipe.logger.ConsoleRendererSpec'` ends with `[success]`.
+- No logback bypass remains in the enrichment pipeline: `grep -RIn -e LazyLogging -e 'logger.info' pipelines/enrichment/src/main` prints no lines.
+- The poll summary reaches the probe: `grep -c 'probe.events.exists' pipelines/enrichment/src/test/scala/newspipe/AnalyzerFailureSpec.scala` prints `1`.
+- The orchestrator reports through the probe: `grep -c 'probe.emit("orchestrator"' orchestration/src/main/scala/newspipe/orchestration/Orchestrator.scala` prints `2`.
+- Enrichment suites pass: `cd pipelines/enrichment && sbt -batch 'testOnly newspipe.DeterminismSpec newspipe.AnalyzerFailureSpec'` ends with `[success]`.

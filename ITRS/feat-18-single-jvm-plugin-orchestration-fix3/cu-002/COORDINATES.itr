@@ -1,0 +1,6 @@
+# COORDINATES: cu-002
+
+FILE.orchestration/src/main/scala/newspipe/orchestration/infra/SubprocessInfra.scala (modify)
+FILE.orchestration/src/test/scala/newspipe/orchestration/infra/SubprocessInfraSpec.scala (modify)
+
+The Terraform lives outside this repository at `~/Repos/pipeline_infra` (the `InfraRoot` of `SubprocessInfra`) and has no DTR key.

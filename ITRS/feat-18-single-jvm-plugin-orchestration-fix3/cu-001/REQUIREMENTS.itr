@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-001
+
+The generated `newspipe` launcher runs `exec java -jar <jar> "$@"` with no JVM module opens, so `newspipe run all` dies at Spark startup with `java.lang.IllegalAccessError: class org.apache.spark.storage.StorageUtils$ cannot access class sun.nio.ch.DirectBuffer`. The launcher must pass the same thirteen Spark `--add-opens` options that the pipelines and `sbt run` use, including `--add-opens=java.base/sun.nio.ch=ALL-UNNAMED`. The list lives in one `sparkModuleOpens` value so `run / javaOptions` and the generated script cannot drift, and the fix2 shell spec asserts that every required flag appears in the generated script.

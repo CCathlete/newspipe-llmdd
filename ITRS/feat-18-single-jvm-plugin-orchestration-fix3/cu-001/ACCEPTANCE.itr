@@ -1,0 +1,7 @@
+# ACCEPTANCE: cu-001
+
+- The launcher starts Spark under JDK 17+: `bash scripts/check-newspipe-launcher.sh` prints `launcher spec: PASS`.
+- Every required flag is asserted: `grep -c -- '--add-opens=' scripts/check-newspipe-launcher.sh` prints `13`.
+- The build and the launcher share one list: `grep -c 'sparkModuleOpens' orchestration/build.sbt` prints `3`.
+- The launcher still execs the absolute jar: `grep -c 'exec java ' orchestration/build.sbt` prints `1`.
+- The launcher-installation phase of the feature spec still holds: `grep -c 'NEWSPIPE_LAUNCHER_DIR' scripts/check-newspipe-launcher.sh` prints `1`.

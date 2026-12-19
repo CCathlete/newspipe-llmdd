@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-003
+
+The animated logger is invisible because third-party slf4j loggers flood the console and user-visible messages still bypass the probe. `Orchestrator.scala:28` builds `ConsoleRenderer(RendererConfig.detect(Option(System.console()), sys.env), System.out)`, yet `org.apache.spark`, `io.netty` and `io.grpc` log at DEBUG through logback directly to stdout, and `EnrichmentService` logs its poll summary through logback while the plugin already emits through the probe. The fix pins the noisy loggers at WARN in `conf/logback.xml`, routes the remaining user-visible messages through `LogProbe`, and makes the console detection unit-testable so the spec asserts animated output with a console and plain output without one.

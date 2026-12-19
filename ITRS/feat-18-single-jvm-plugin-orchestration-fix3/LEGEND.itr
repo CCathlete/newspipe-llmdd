@@ -1,0 +1,23 @@
+# CU-ID: legend
+# CU-TYPE: LegendCU
+# TIMESTAMP: 2026-12-19T13:48:18.359503578Z
+# DTR-COORDINATES: 
+
+Legend for the feat-18 fix3 cycle: launcher JVM opens, RustFS-only infra and visible logger output.
+
+CU IDs: arch, legend, cu-001, cu-002, cu-003.
+
+WAVES: one wave, all three CUs in parallel; no two CUs share a file. cu-001 edits orchestration/build.sbt and scripts/check-newspipe-launcher.sh. cu-002 edits the infra adapter, its spec and the pipeline_infra Terraform. cu-003 edits conf/logback.xml, the logger renderer and spec, the orchestrator and the enrichment service, container, probe and specs.
+
+UPSTREAM: cu-001 reuses the fix2 launcher spec, cu-002 trims the Terraform that SubprocessInfra applies, cu-003 removes the remaining logback bypass and pins third-party log levels.
+
+SECTIONS: REQUIREMENTS, COORDINATES, IMPLEMENTATION_STEPS, ACCEPTANCE.
+
+STATUS: COMPLETED, BLOCKED, ESCALATED. SEVERITY: CRITICAL, MAJOR, MINOR, TRIVIAL.
+
+Prove: every step carries a command with its expected output.
+
+Do NOT touch: listed per step; violating it is a CRITICAL finding.
+
+Stop when: all proves are green and no forbidden file changed.
+

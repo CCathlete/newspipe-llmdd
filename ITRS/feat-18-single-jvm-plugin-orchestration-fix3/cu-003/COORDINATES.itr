@@ -1,0 +1,11 @@
+# COORDINATES: cu-003
+
+FILE.conf/logback.xml (modify)
+FILE.plugins/logger/src/main/scala/newspipe/logger/ConsoleRenderer.scala (modify)
+FILE.plugins/logger/src/test/scala/newspipe/logger/ConsoleRendererSpec.scala (modify)
+FILE.orchestration/src/main/scala/newspipe/orchestration/Orchestrator.scala (modify)
+FILE.pipelines/enrichment/src/main/scala/newspipe/application/services/EnrichmentService.scala (modify)
+FILE.pipelines/enrichment/src/main/scala/newspipe/control/dependencyInjection/AppContainer.scala (modify)
+FILE.pipelines/enrichment/src/test/scala/newspipe/RecordingProbe.scala (creation; absent from the baseline DTR)
+FILE.pipelines/enrichment/src/test/scala/newspipe/DeterminismSpec.scala (modify)
+FILE.pipelines/enrichment/src/test/scala/newspipe/AnalyzerFailureSpec.scala (modify)

@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-002
+
+`newspipe infra up` runs `terraform apply -auto-approve` in `~/Repos/pipeline_infra`, whose configuration still declares Airflow (init, webserver, scheduler), PostgreSQL, Kafka, Trino, Hive metastore and a SQLite sidecar. Those containers consume most of the host RAM and NewsPipe uses none of them: the runtime path needs only RustFS (S3-compatible object storage) and the one-shot bucket initializer. The Terraform is trimmed to the RustFS stack, the shared network and the existing volumes, because a volume with `prevent_destroy` that disappears from configuration makes the next apply fail. The adapter is restricted the same way: `up` applies the trimmed stack and `down` destroys only the RustFS containers before it clears the orchestrator state.
