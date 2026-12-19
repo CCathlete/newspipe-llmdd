@@ -79,3 +79,12 @@ In scope: a runtime contract package, a Spark runtime plugin that owns a single 
 ## Implementation status
 
 Proposed. No baseline DTR, CU draft or ITR exists yet. A fresh `dtr-builder` baseline of the pipelines, plugins and orchestration structure is required before CU drafting; record the DTR path and ITR directory here once produced. Move to In Progress when CUs are assigned; Implemented only after all waves finish and E2E verification is green.
+
+## Phase: newspipe launcher installation
+
+- Status: Planned
+- Requested: 2026-12-19
+
+The assembled jar must install a `newspipe` launcher on the Designer's PATH on every rebuild. The launcher execs `java -jar <absolute path to newspipe-orchestrator.jar> "$@"`, is written to `~/.local/bin/newspipe` and marked executable. Rebuilding (`sbt assembly`) reinstalls it, and an alternate install directory can be supplied for testing.
+
+Acceptance: after `sbt assembly`, `~/.local/bin/newspipe` exists and is executable; running `newspipe infra status` reaches the jar; with an override install directory the launcher is written there.
