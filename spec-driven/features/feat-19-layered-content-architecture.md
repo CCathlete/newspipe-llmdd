@@ -78,7 +78,7 @@ Child work items:
 
 ## Phase: ingestion and enrichment flows with standalone pipeline entry points
 
-- Status: Planned
+- Status: Implemented
 - Phase ID: feat-19-flows-and-standalone-pipelines
 - Work item: User Story 52 https://github.com/CCathlete/newspipe-llmdd/issues/52
 - Requested: 2026-12-20
@@ -145,6 +145,7 @@ Enrichment still writes its output to the retired bronze and silver enrichment t
 4. Pending counts discovered-but-unfinished work (the in-process queue depth of a queue-fed stage counts here). Ok increments only on success, never on failure.
 5. Counters are thread-safe, monotonic per process, reset per process, and exposed through the runtime contract so a plugin increments them without depending on the logger, the orchestrator or another pipeline.
 6. The old aggregate queue number is replaced by the per-stage pending counts.
+7. Every stage title is painted in its own stable colour: distinct per pipeline and identical across runs.
 
 ### Acceptance criteria
 
@@ -153,6 +154,7 @@ Enrichment still writes its output to the retired bronze and silver enrichment t
 3. The status line renders one `pending=... ok=...` segment per running stage, and the numbers change during a run.
 4. `newspipe run enrichment` shows an enrichment segment; `newspipe run ingestion` shows the three bronze segments.
 5. A unit test proves that concurrent increments are not lost and that a failed row does not increment ok.
+6. Two different stage names render in different ANSI colours, and one name renders the same colour on every run.
 
 ### Tests
 
@@ -163,6 +165,7 @@ Enrichment still writes its output to the retired bronze and silver enrichment t
 | `newspipe run enrichment` status line | enrichment pending/ok segment, changing | Pending |
 | `newspipe run ingestion` status line | ingestion, identity-grouping, to-silver segments | Pending |
 | concurrent increment test | final count equals increments; failures not counted | Pending |
+| renderer colour test | two stage names differ, one name is stable | Pending |
 
 ### Edge cases
 
@@ -174,3 +177,4 @@ Enrichment still writes its output to the retired bronze and silver enrichment t
 | Long-running process | Planned | Counters are cumulative and monotonic until restart. |
 | Backlog larger than the queue capacity | Planned | Pending reflects queue depth plus items in flight. |
 | Enrichment run with no gold sink available | Planned | The failure is logged and ok does not advance. |
+| Many stages | Planned | The palette cycles deterministically by stage name. |
