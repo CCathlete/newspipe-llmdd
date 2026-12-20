@@ -130,6 +130,7 @@ The `ingestion` and `enrichment` flags currently select one plugin each. They mu
 
 - Status: Planned
 - Phase ID: feat-19-gold-only-enrichment-and-stage-totals
+- Work item: User Story 53 https://github.com/CCathlete/newspipe-llmdd/issues/53
 - Requested: 2026-12-20
 
 ### Synopsis
