@@ -3,6 +3,8 @@
 - Status: Implemented
 - Created: 2026-10-09
 - Feature ID: feat-1-per-cu-itr-directories
+- Board: https://github.com/users/CCathlete/projects/3/
+- Work item: Feature 1 https://github.com/CCathlete/newspipe-llmdd/issues/1
 
 ## Synopsis
 
@@ -97,6 +99,7 @@ lead in E2E verify):
   empty in the synopsis data; assert non-zero exit naming the summary.
 
 ## Phase fix-compiler-parsing-and-layout: Fix compiler parsing and layout
+- Work item: User Story 3 https://github.com/CCathlete/newspipe-llmdd/issues/3
 
 - Status: In Progress
 - Phase ID: fix-compiler-parsing-and-layout
@@ -196,6 +199,7 @@ close `bug-1-json-batch-key-order-rejected` and
   for the offending CU.
 
 ## Phase fix-accept-bare-label-aliases: Accept bare label aliases
+- Work item: User Story 2 https://github.com/CCathlete/newspipe-llmdd/issues/2
 
 - Status: Proposed
 - Phase ID: fix-accept-bare-label-aliases
