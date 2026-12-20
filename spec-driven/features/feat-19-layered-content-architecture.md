@@ -80,6 +80,7 @@ Child work items:
 
 - Status: Planned
 - Phase ID: feat-19-flows-and-standalone-pipelines
+- Work item: User Story 52 https://github.com/CCathlete/newspipe-llmdd/issues/52
 - Requested: 2026-12-20
 
 ### Synopsis
