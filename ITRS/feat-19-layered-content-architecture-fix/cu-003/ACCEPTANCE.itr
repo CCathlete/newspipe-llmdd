@@ -1,0 +1,4 @@
+# ACCEPTANCE: cu-003
+
+- The four `sbt -batch compile` commands exit 0.
+- Designer-run: `sbt run` inside a pipeline directory starts that pipeline without the orchestrator and stops it on Ctrl-C.

@@ -1,0 +1,4 @@
+[
+  {"wave": 1, "description": "Flow-based run selection and standalone runtime helpers.", "cus": ["cu-001", "cu-002"]},
+  {"wave": 2, "description": "Standalone entry points for the four pipelines.", "cus": ["cu-003"]}
+]

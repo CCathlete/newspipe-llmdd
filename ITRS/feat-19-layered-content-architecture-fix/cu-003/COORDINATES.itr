@@ -1,0 +1,11 @@
+# COORDINATES: cu-003
+
+FILE.pipelines/bronze/between_layers/ingestion/build.sbt
+FILE.pipelines/gold/inner_layer/enrichment/build.sbt
+FILE.pipelines/bronze/inner_layer/identity_grouping/build.sbt
+FILE.pipelines/bronze/between_layers/to_silver/build.sbt
+FILE.pipelines/bronze/between_layers/ingestion/src/main/scala/newspipe/ingestion/control/dependencyInjection/AppContainer.scala (neighbour tree, unchanged)
+FILE.pipelines/gold/inner_layer/enrichment/src/main/scala/newspipe/enrichment/control/dependencyInjection/AppContainer.scala (neighbour tree, unchanged)
+FILE.pipelines/bronze/inner_layer/identity_grouping/src/main/scala/newspipe/identity/control/dependencyInjection/AppContainer.scala (neighbour tree, unchanged)
+FILE.pipelines/bronze/between_layers/to_silver/src/main/scala/newspipe/tosilver/control/dependencyInjection/AppContainer.scala (neighbour tree, unchanged)
+New creation files: the four Main.scala entry points listed in the steps (absent from the baseline DTR).

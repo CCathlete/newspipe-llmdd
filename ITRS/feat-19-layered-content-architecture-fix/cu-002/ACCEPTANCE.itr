@@ -1,0 +1,4 @@
+# ACCEPTANCE: cu-002
+
+- `cd plugins/runtime-contract && sbt -batch test` exits 0.
+- `grep -c 'class MapObjectStore' plugins/runtime-contract/src/main/scala/newspipe/contract/Standalone.scala` prints `1`.

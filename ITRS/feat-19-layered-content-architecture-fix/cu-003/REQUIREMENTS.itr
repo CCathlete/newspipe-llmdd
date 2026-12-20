@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-003
+
+Every pipeline must build and run by itself, not only as an orchestrator plugin. Add a standalone entry point to each of the four pipeline modules (ingestion, enrichment, identity-grouping, to-silver) and make `sbt run` host Spark correctly, reusing the runtime-contract standalone helpers from cu-002.

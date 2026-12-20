@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-002
+
+A pipeline that runs outside the orchestrator needs the same runtime pieces the orchestrator supplies: an in-process queue, a stderr log probe and an object-store configurator. Provide them once in the runtime contract so every standalone entry point is a thin wiring file, and test them without Spark.

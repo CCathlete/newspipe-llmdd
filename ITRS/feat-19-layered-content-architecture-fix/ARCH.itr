@@ -1,0 +1,42 @@
+# CU-ID: arch
+# CU-TYPE: ArchCU
+# TIMESTAMP: 2026-12-20T11:17:57.502542747Z
+# DTR-COORDINATES: 
+
+Architecture rules for the feat-19 flows cycle of NewsPipe.
+
+LAYER.ORDER: domain > application > infrastructure > control. Dependencies point inward only. Ports and pure models live in domain/application, adapters in infrastructure, construction in control.
+
+DATA.LAYERS: content flows bronze > silver > gold. Each pipeline tree sits under pipelines/<layer>/<inner_layer|between_layers>/<pipeline>.
+
+ARCH.HEX: every pipeline boundary is a trait. Each pipeline defines its own ports and depends only on newspipe-runtime-contract. Shared plugins never import a pipeline.
+
+ARCH.FLOWS: a Flow is an ordered list of pipeline names. The CLI tokens ingestion and enrichment select flows, not single pipelines: ingestion runs ingestion, identity_grouping and to_silver in that order; enrichment runs enrichment today and accepts more pipelines without a CLI change; all runs every flow with each pipeline started once. Flow order is dependency order.
+
+ARCH.STANDALONE: every pipeline stays its own sbt module that builds, tests and runs by itself. A standalone entry point lives inside the pipeline, builds one Spark session, an in-process queue, a stderr log probe and a map-backed object store, and runs the same plugin the orchestrator runs. The launcher imports pipelines as modules and never copies their sources.
+
+ARCH.PORTS: outbound ports (Queue, SessionProvider, ObjectStoreConfigurator, LogProbe, sinks, publishers, consumers) are defined by the caller and implemented by adapters. Flow is outbound -> inbound.
+
+ARCH.DI: Spark adapters, queues, probes and flows are constructed only in orchestration or in a pipeline AppContainer or standalone entry point. No service locator, no global mutable singleton.
+
+ARCH.DIP: PipelinePlugin sees RuntimeContext and nothing concrete. SparkRuntime implements SessionProvider[SparkSession] and ObjectStoreConfigurator.
+
+ARCH.NO_CROSS_LAYER: domain imports no Spark, gRPC, JDBC or HTTP. application imports domain plus the standard library and the contract. infrastructure imports application, domain and the contract. control imports all layers of its own pipeline only.
+
+ARCH.INDEPENDENCE: no pipeline depends on another pipeline or on a runtime plugin implementation; only newspipe-runtime-contract is shared. Each pipeline owns a unique package namespace.
+
+ARCH.FAILURE: a plugin boundary catches Throwable, logs the error class plus message, and isolates the failure to that plugin. A linkage error is never silent. The assembly merge strategy for newspipe/** is MergeStrategy.deduplicate.
+
+ARCH.LOGGING: every plugin emits through LogProbe; LoggerServer is the single gRPC receiver; EventStore is the only SQLite writer; ConsoleRenderer is the only console writer.
+
+APP.LANGUAGE: Scala 3.3.4 on JDK 21 with sbt for JVM code; shell helpers live under scripts/ and follow the repository's bash style.
+
+ARCH.SEVERITY: CRITICAL, MAJOR, MINOR, TRIVIAL. CRITICAL and MAJOR stop the chain.
+
+STATUS: every Coder reports COMPLETED, BLOCKED or ESCALATED with a self-assessed SEVERITY in its feedback file.
+
+Prove: each implementation step carries the exact command and expected output that demonstrates the step landed.
+
+Do NOT touch: conf/feeds.conf, conf/sources.json, .env
+
+Stop when: all CU proves are green and no forbidden file has changed.

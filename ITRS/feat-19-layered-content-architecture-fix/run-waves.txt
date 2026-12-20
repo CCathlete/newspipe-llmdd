@@ -1,0 +1,1 @@
+python3 .LLMDD/tools/run-waves.py --itr .LLMDD/ITRS/feat-19-layered-content-architecture-fix --app newspipe --waves .LLMDD/ITRS/feat-19-layered-content-architecture-fix/waves.json

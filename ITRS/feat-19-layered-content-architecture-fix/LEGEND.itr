@@ -1,0 +1,18 @@
+# CU-ID: legend
+# CU-TYPE: LegendCU
+# TIMESTAMP: 2026-12-20T11:17:57.504405914Z
+# DTR-COORDINATES: 
+
+Legend for the feat-19 flows cycle.
+
+CU IDs: cu-001 (flow-based run selection), cu-002 (standalone runtime helpers), cu-003 (standalone entry points for the four pipelines).
+
+SECTIONS: REQUIREMENTS, COORDINATES, IMPLEMENTATION_STEPS, ACCEPTANCE.
+
+STATUS values: COMPLETED, BLOCKED, ESCALATED. SEVERITY values: CRITICAL, MAJOR, MINOR, TRIVIAL.
+
+Prove: a command under each step; a step without a passing Prove is not done.
+
+Do NOT touch: an explicit per-step list; violating it is a CRITICAL finding.
+
+Stop when: the step's Prove command has the stated output.

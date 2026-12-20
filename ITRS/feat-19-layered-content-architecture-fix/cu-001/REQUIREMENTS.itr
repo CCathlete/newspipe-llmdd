@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-001
+
+The ingestion flag currently starts only the ingestion plugin, so no content reaches identity grouping or silver. RunSelection must select flows: ingestion expands to ingestion, identity-grouping, to-silver in that order; enrichment stays a one-pipeline flow that accepts more later; all expands both flows with each pipeline once.
