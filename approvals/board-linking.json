@@ -1,0 +1,13 @@
+{
+  "id": "board-linking",
+  "files": [
+    ".LLMDD/spec-driven/features/*",
+    ".LLMDD/spec-driven/bugs/*"
+  ],
+  "commands": [
+    "gh *"
+  ],
+  "reason": "Designer: spec linking to the GitHub Projects board is a standing permission. Covers writing Board/Work item reference lines into feature and bug specfiles and gh calls that create/link Feature, Bug and User Story work items on https://github.com/users/CCathlete/projects/3/.",
+  "granted_by": "Designer, in-session: \"spec linking should be part of your global permissions in .LLMDD\"",
+  "expires": "2099-12-31"
+}
