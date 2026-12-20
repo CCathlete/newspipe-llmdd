@@ -125,3 +125,46 @@ The `ingestion` and `enrichment` flags currently select one plugin each. They mu
 | Standalone run without the object store | Planned | Readiness gate reports and the pipeline retries without crashing. |
 | Standalone Spark session | Planned | Exactly one session per standalone process. |
 | Empty flow | Planned | Rejected at parse time. |
+
+## Phase: gold-only enrichment and per-stage status totals
+
+- Status: Planned
+- Phase ID: feat-19-gold-only-enrichment-and-stage-totals
+- Requested: 2026-12-20
+
+### Synopsis
+
+Enrichment still writes its output to the retired bronze and silver enrichment tables, recreating data the layered architecture removed. Its only output must be gold. In the same cycle the animated status line must summarize what every stage has processed since start, not just queue depth and dropped events, because the growing queue number is otherwise the only visible signal.
+
+### Requirements
+
+1. Enrichment writes only the gold table. The bronze/enrichment and silver/enrichment tables are retired: no code path or configuration reads or writes them.
+2. The animated status line shows, for every stage, a cumulative count of items processed since the process started: ingestion, identity-grouping, to-silver and enrichment, next to the queue depth and dropped events.
+3. Counters are thread-safe, monotonic and reset per process. Each processed item increments its stage exactly once.
+4. Counters are exposed through the runtime contract so a plugin increments them without depending on the logger, the orchestrator or another pipeline.
+5. The queue depth keeps its meaning: items already ingested and waiting for the next stage.
+
+### Acceptance criteria
+
+1. After a run, only gold gained rows; the bronze and silver enrichment paths stay absent.
+2. No active configuration or source names the bronze or silver enrichment paths.
+3. The status line renders `ingestion=<n> identity-grouping=<n> to-silver=<n> enrichment=<n>` and the numbers grow during a run.
+4. A unit test proves that a rendered snapshot contains every stage total and that concurrent increments are not lost.
+
+### Tests
+
+| Test | Expected | Passed/Failed |
+|---|---|---|
+| run the flows, then list the lakehouse | only gold/enrichment exists among enrichment outputs | Pending |
+| `grep -rn 'enrichment' conf` for bronze and silver paths | no bronze or silver enrichment path |
+| status line during a run | all four stage totals, growing | Pending |
+| concurrent increment test | final count equals the number of increments | Pending |
+
+### Edge cases
+
+| Edge case | Handled? | How |
+|---|---|---|
+| A stage is not part of the selected flow | Planned | Its counter stays absent from the status line. |
+| Many plugins increment at once | Planned | Atomic counters; no lost updates. |
+| Long-running process | Planned | Counters are cumulative and monotonic until restart. |
+| Enrichment run with no gold sink available | Planned | The failure is logged and the stage total does not advance. |
