@@ -1390,7 +1390,7 @@ def run_code_lead(wave: int, num_waves: int, model: str, max_iterations: int,
             f"10. Before committing any .LLMDD artifact, pull the .LLMDD child repo if it has a remote"
             f" (git -C .LLMDD remote non-empty -> git -C .LLMDD pull --rebase)\n"
             f"11. Commit every .LLMDD artifact in the .LLMDD child repo (git -C .LLMDD add/commit), never in the parent repo\n"
-            f"12. Stage and commit the remaining (non-.LLMDD) changes in the parent repo with the consolidated message\n"
+            f"12. Record the new pointer in the parent: git add .LLMDD, then stage the remaining (non-.LLMDD) changes and commit everything with the consolidated message\n"
         )
     else:
         commit_instruction = (
