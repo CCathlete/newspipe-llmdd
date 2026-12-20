@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-002
+
+The animated status line still shows only the aggregate queue number. It must render one segment per running stage with pending and ok totals from the contract metrics, each stage title painted in its own stable colour, and no stage-specific code in the renderer.

@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-003
+
+Enrichment still writes its output to the retired bronze and silver enrichment tables, and the gold aggregation reads the silver table, so the old data keeps coming back. Enrichment must write only gold: drop the bronze and silver sinks, aggregate gold counters from the enriched units in memory, and remove the bronze and silver enrichment paths from the environment and configuration.

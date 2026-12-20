@@ -1,0 +1,42 @@
+# CU-ID: arch
+# CU-TYPE: ArchCU
+# TIMESTAMP: 2026-12-20T12:33:21.125619186Z
+# DTR-COORDINATES: 
+
+Architecture rules for the feat-19 gold-only enrichment cycle of NewsPipe.
+
+LAYER.ORDER: domain > application > infrastructure > control. Dependencies point inward only.
+
+DATA.LAYERS: content flows bronze > silver > gold. Enrichment is a gold pipeline and writes only gold. The bronze and silver enrichment tables are retired.
+
+ARCH.HEX: every pipeline boundary is a trait. Each pipeline defines its own ports and depends only on newspipe-runtime-contract.
+
+ARCH.FLOWS: a Flow is an ordered list of pipeline names; ingestion runs ingestion, identity_grouping and to_silver, enrichment runs enrichment today.
+
+ARCH.STANDALONE: every pipeline stays its own sbt module that builds, tests and runs by itself.
+
+ARCH.PORTS: outbound ports (Queue, SessionProvider, ObjectStoreConfigurator, LogProbe, sinks) are defined by the caller and implemented by adapters. The Queue port exposes its depth through size.
+
+ARCH.METRICS: the runtime contract owns per-stage counters. Pending is work discovered but unfinished; ok advances only on success. Counters are atomic and monotonic per process. Every running stage renders pending and ok with its own stable colour, in one generic format.
+
+ARCH.DI: adapters, queues, probes, tickers and flows are constructed only in orchestration or in a pipeline AppContainer or standalone entry point. No service locator, no global mutable singleton.
+
+ARCH.NO_CROSS_LAYER: domain imports no Spark, gRPC, JDBC or HTTP. application imports domain plus the standard library and the contract. infrastructure imports application, domain and the contract. control imports all layers of its own pipeline only.
+
+ARCH.INDEPENDENCE: no pipeline depends on another pipeline or on a runtime plugin implementation; only newspipe-runtime-contract is shared.
+
+ARCH.FAILURE: a plugin boundary catches Throwable, logs the error class plus message, and isolates the failure to that plugin. A linkage error is never silent. The assembly merge strategy for newspipe/** is MergeStrategy.deduplicate.
+
+ARCH.LOGGING: every plugin emits through LogProbe; LoggerServer is the single gRPC receiver; EventStore is the only SQLite writer; ConsoleRenderer is the only console writer.
+
+APP.LANGUAGE: Scala 3.3.4 on JDK 21 with sbt for JVM code.
+
+ARCH.SEVERITY: CRITICAL, MAJOR, MINOR, TRIVIAL. CRITICAL and MAJOR stop the chain.
+
+STATUS: every Coder reports COMPLETED, BLOCKED or ESCALATED with a self-assessed SEVERITY in its feedback file.
+
+Prove: each implementation step carries the exact command and expected output that demonstrates the step landed.
+
+Do NOT touch: conf/feeds.conf, conf/sources.json, .env
+
+Stop when: all CU proves are green and no forbidden file has changed.

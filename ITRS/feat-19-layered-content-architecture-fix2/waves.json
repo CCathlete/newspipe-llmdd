@@ -1,0 +1,4 @@
+[
+  {"wave": 1, "description": "Per-stage metrics in the contract and gold-only enrichment.", "cus": ["cu-001", "cu-003"]},
+  {"wave": 2, "description": "Coloured status line and plugin metric recording.", "cus": ["cu-002", "cu-004"]}
+]

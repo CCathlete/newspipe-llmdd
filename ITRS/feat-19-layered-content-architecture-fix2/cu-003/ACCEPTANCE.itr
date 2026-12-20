@@ -1,0 +1,5 @@
+# ACCEPTANCE: cu-003
+
+- `cd pipelines/gold/inner_layer/enrichment && sbt -batch test` exits 0.
+- `grep -rn 'bronze/enrichment\|silver/enrichment' conf pipelines orchestration scripts` prints nothing.
+- Designer-run: after a run, only `s3a://lakehouse/gold/enrichment` exists among enrichment outputs.

@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-001
+
+There is no way to see per-stage progress: the status line only has the aggregate queue number. The runtime contract must own thread-safe per-stage counters (pending and ok), RuntimeContext must carry them, and the Queue port must expose its depth so a consumer stage can report its backlog. Every RuntimeContext construction must be updated.

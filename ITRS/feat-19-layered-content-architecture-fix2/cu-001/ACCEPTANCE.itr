@@ -1,0 +1,4 @@
+# ACCEPTANCE: cu-001
+
+- `cd plugins/runtime-contract && sbt -batch test` exits 0.
+- `cd orchestration && sbt -batch compile` exits 0.

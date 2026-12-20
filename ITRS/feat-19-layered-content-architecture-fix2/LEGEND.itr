@@ -1,0 +1,18 @@
+# CU-ID: legend
+# CU-TYPE: LegendCU
+# TIMESTAMP: 2026-12-20T12:33:21.127716798Z
+# DTR-COORDINATES: 
+
+Legend for the feat-19 gold-only enrichment cycle.
+
+CU IDs: cu-001 (per-stage metrics in the contract), cu-002 (coloured per-stage status line), cu-003 (enrichment writes only gold), cu-004 (plugins record stage totals).
+
+SECTIONS: REQUIREMENTS, COORDINATES, IMPLEMENTATION_STEPS, ACCEPTANCE.
+
+STATUS values: COMPLETED, BLOCKED, ESCALATED. SEVERITY values: CRITICAL, MAJOR, MINOR, TRIVIAL.
+
+Prove: a command under each step; a step without a passing Prove is not done.
+
+Do NOT touch: an explicit per-step list; violating it is a CRITICAL finding.
+
+Stop when: the step's Prove command has the stated output.

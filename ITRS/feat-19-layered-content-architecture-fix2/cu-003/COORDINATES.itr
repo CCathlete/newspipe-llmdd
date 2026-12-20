@@ -1,0 +1,9 @@
+# COORDINATES: cu-003
+
+FILE.pipelines/enrichment/src/main/scala/newspipe/enrichment/control/dependencyInjection/AppContainer.scala
+FILE.pipelines/enrichment/src/main/scala/newspipe/enrichment/application/services/EnrichmentService.scala
+FILE.pipelines/enrichment/src/main/scala/newspipe/enrichment/infrastructure/env/Env.scala
+FILE.pipelines/enrichment/src/main/scala/newspipe/enrichment/infrastructure/gold/DeltaGoldSink.scala
+FILE.conf/enrichment.conf
+FILE.pipelines/enrichment/src/test/scala/newspipe/enrichment/EnvPrecedenceSpec.scala
+FILE.pipelines/enrichment/src/test/scala/newspipe/enrichment/StorageSpec.scala

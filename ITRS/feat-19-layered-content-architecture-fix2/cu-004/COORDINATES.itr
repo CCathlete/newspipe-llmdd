@@ -1,0 +1,6 @@
+# COORDINATES: cu-004
+
+FILE.pipelines/ingestion/src/main/scala/newspipe/ingestion/plugin/IngestionPlugin.scala
+FILE.pipelines/enrichment/src/main/scala/newspipe/enrichment/plugin/EnrichmentPlugin.scala
+FILE.pipelines/bronze/inner_layer/identity_grouping/src/main/scala/newspipe/identity/plugin/IdentityGroupingPlugin.scala
+FILE.pipelines/bronze/between_layers/to_silver/src/main/scala/newspipe/tosilver/plugin/ToSilverPlugin.scala

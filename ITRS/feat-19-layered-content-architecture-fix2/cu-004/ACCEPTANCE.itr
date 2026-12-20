@@ -1,0 +1,4 @@
+# ACCEPTANCE: cu-004
+
+- The four `sbt -batch compile` commands exit 0.
+- Designer-run: during `newspipe run ingestion` the status line shows growing ok counts for ingestion, identity-grouping and to-silver; during `newspipe run enrichment` it shows enrichment pending equal to the queue depth and a growing ok count.

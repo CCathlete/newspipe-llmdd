@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-004
+
+The per-stage counters exist in the contract but no plugin records into them, so the status line would stay empty. Every pipeline must report its stage: pending before the work, ok only for rows processed successfully. Enrichment reports the queue depth as its pending backlog.

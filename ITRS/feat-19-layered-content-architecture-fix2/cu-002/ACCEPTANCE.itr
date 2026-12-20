@@ -1,0 +1,5 @@
+# ACCEPTANCE: cu-002
+
+- `cd plugins/logger && sbt -batch test` exits 0.
+- `cd orchestration && sbt -batch compile` exits 0.
+- Designer-run in a terminal: the status line shows one `pending=... ok=...` segment per running stage, each stage name in a different colour.

@@ -1,0 +1,8 @@
+# COORDINATES: cu-001
+
+FILE.plugins/runtime-contract/src/main/scala/newspipe/contract/RuntimeContract.scala
+FILE.plugins/runtime-contract/src/test/scala/newspipe/contract/RuntimeContractSpec.scala
+FILE.orchestration/src/main/scala/newspipe/orchestration/Orchestrator.scala
+FILE.plugins/runtime-contract/src/main/scala/newspipe/contract/StageMetrics.scala (creation: absent from the baseline DTR)
+FILE.plugins/runtime-contract/src/main/scala/newspipe/contract/Standalone.scala
+FILE.plugins/runtime-contract/src/test/scala/newspipe/contract/StageMetricsSpec.scala (creation: absent from the baseline DTR)
