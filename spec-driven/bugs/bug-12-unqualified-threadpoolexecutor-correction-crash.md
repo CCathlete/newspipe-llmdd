@@ -5,7 +5,8 @@
 - Resolved: 2026-10-24
 - Bug ID: bug-12-unqualified-threadpoolexecutor-correction-crash
 - Parent story: feat-9 / fix-boundary-correction-and-review
-- Work item: Pending
+- Work item: Bug 30 https://github.com/CCathlete/newspipe-llmdd/issues/30
+- Board: https://github.com/users/CCathlete/projects/3/
 
 ## Bug detail
 

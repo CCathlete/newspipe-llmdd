@@ -3,6 +3,8 @@
 - Status: Implemented
 - Created: 2026-10-20
 - Feature ID: feat-10-parallel-enrichment-workers
+- Board: https://github.com/users/CCathlete/projects/3/
+- Work item: Feature 9 https://github.com/CCathlete/newspipe-llmdd/issues/9
 
 ## Synopsis
 
@@ -124,6 +126,7 @@ lead's to run, as in feat-9.
 read, never written, by any CU.
 
 ## Phase fix-enrichment-stdin-and-model-fallbacks: Enrichment stdin isolation and model fallbacks
+- Work item: User Story 11 https://github.com/CCathlete/newspipe-llmdd/issues/11
 
 - Status: Proposed
 - Phase ID: fix-enrichment-stdin-and-model-fallbacks
@@ -273,6 +276,7 @@ spec and this feature's own batch/frame artifacts, and `.env` as a tracked
 file (it is gitignored; the E2E check backs it up and restores it).
 
 ## Phase fix-enrichment-consumer-poll-contract: enrichment-consumer-poll-contract
+- Work item: User Story 10 https://github.com/CCathlete/newspipe-llmdd/issues/10
 
 - Status: Implemented
 - Phase ID: fix-enrichment-consumer-poll-contract

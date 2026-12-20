@@ -5,7 +5,8 @@
 - Resolved: 2026-10-24
 - Bug ID: bug-13-implementation-review-misses-runtime-bugs
 - Parent story: feat-9 / fix-boundary-correction-and-review
-- Work item: Pending
+- Work item: Bug 31 https://github.com/CCathlete/newspipe-llmdd/issues/31
+- Board: https://github.com/users/CCathlete/projects/3/
 
 ## Bug detail
 

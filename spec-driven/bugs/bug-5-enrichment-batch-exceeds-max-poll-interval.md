@@ -5,8 +5,9 @@
 - Resolved: 2026-10-11
 - Bug ID: bug-5-enrichment-batch-exceeds-max-poll-interval
 - Parent story: feat-10 / fix-enrichment-consumer-poll-contract
-- Work item: Pending
+- Work item: Bug 40 https://github.com/CCathlete/newspipe-llmdd/issues/40
 - Related features: -
+- Board: https://github.com/users/CCathlete/projects/3/
 
 ## Bug detail
 

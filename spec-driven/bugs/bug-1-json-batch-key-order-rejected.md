@@ -5,7 +5,8 @@
 - Resolved: 2026-10-10
 - Bug ID: bug-1-json-batch-key-order-rejected
 - Parent story: feat-1 / fix-compiler-parsing-and-layout
-- Work item: Pending
+- Work item: Bug 27 https://github.com/CCathlete/newspipe-llmdd/issues/27
+- Board: https://github.com/users/CCathlete/projects/3/
 
 ## Bug detail
 

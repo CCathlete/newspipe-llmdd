@@ -5,7 +5,8 @@
 - Resolved: -
 - Bug ID: bug-14-readiness-gate-ignores-wall-clock
 - Parent story: feat-10 / fix-enrichment-stdin-and-model-fallbacks
-- Work item: Pending
+- Work item: Bug 32 https://github.com/CCathlete/newspipe-llmdd/issues/32
+- Board: https://github.com/users/CCathlete/projects/3/
 
 ## Bug detail
 

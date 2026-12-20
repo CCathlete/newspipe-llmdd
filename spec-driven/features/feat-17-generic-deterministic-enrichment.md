@@ -3,6 +3,8 @@
 - Status: Implemented
 - Created: 2026-12-18
 - Feature ID: feat-17-generic-deterministic-enrichment
+- Board: https://github.com/users/CCathlete/projects/3/
+- Work item: Feature 13 https://github.com/CCathlete/newspipe-llmdd/issues/13
 
 ## Motivation
 

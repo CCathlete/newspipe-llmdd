@@ -3,6 +3,8 @@
 - Status: Proposed
 - Created: 2026-10-19
 - Feature ID: feat-8-approval-gate-port
+- Board: https://github.com/users/CCathlete/projects/3/
+- Work item: Feature 19 https://github.com/CCathlete/newspipe-llmdd/issues/19
 
 ## Synopsis
 
@@ -172,6 +174,7 @@ protocol is fixed.
   failures; no dependency on opencode packages anywhere in the gate.
 
 ## Phase fix-enforce-advisor-read-only-approval: Enforce advisor read-only approval
+- Work item: User Story 20 https://github.com/CCathlete/newspipe-llmdd/issues/20
 
 - Status: Implemented
 - Phase ID: fix-enforce-advisor-read-only-approval

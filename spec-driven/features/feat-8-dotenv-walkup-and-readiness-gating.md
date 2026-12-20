@@ -3,6 +3,8 @@
 - Status: Implemented
 - Created: 2026-10-17
 - Feature ID: feat-8-dotenv-walkup-and-readiness-gating
+- Board: https://github.com/users/CCathlete/projects/3/
+- Work item: Feature 21 https://github.com/CCathlete/newspipe-llmdd/issues/21
 
 ## Synopsis
 

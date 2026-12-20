@@ -5,7 +5,8 @@
 - Resolved: 2026-10-18
 - Bug ID: bug-3-silent-blob-on-bare-section-labels
 - Parent story: feat-1 / fix-accept-bare-label-aliases
-- Work item: Pending
+- Work item: Bug 36 https://github.com/CCathlete/newspipe-llmdd/issues/36
+- Board: https://github.com/users/CCathlete/projects/3/
 
 ## Bug detail
 

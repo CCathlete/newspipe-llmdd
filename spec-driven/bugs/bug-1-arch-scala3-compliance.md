@@ -5,8 +5,9 @@
 - Resolved: 2026-10-19
 - Bug ID: bug-1-arch-scala3-compliance
 - Parent story: feat-1 / fix-compiler-parsing-and-layout
-- Work item: Pending
+- Work item: Bug 26 https://github.com/CCathlete/newspipe-llmdd/issues/26
 - Related features: fix-2-arch-scala3-compliance
+- Board: https://github.com/users/CCathlete/projects/3/
 
 ## Bug detail
 

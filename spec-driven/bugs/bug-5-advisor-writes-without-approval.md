@@ -5,7 +5,8 @@
 - Resolved: 2026-10-18
 - Bug ID: bug-5-advisor-writes-without-approval
 - Parent story: feat-10 / fix-enrichment-consumer-poll-contract
-- Work item: Pending
+- Work item: Bug 39 https://github.com/CCathlete/newspipe-llmdd/issues/39
+- Board: https://github.com/users/CCathlete/projects/3/
 
 ## Bug detail
 

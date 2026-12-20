@@ -3,6 +3,8 @@
 - Status: Implemented
 - Created: 2026-10-17
 - Feature ID: feat-6-global-spec-id-numbering
+- Board: https://github.com/users/CCathlete/projects/3/
+- Work item: Feature 18 https://github.com/CCathlete/newspipe-llmdd/issues/18
 
 ## Synopsis
 

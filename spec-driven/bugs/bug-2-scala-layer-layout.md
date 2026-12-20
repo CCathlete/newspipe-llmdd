@@ -5,8 +5,9 @@
 - Resolved: 2026-10-11
 - Bug ID: bug-2-scala-layer-layout
 - Parent story: feat-1 / fix-scala-layer-layout
-- Work item: Pending
+- Work item: Bug 34 https://github.com/CCathlete/newspipe-llmdd/issues/34
 - Related features: -
+- Board: https://github.com/users/CCathlete/projects/3/
 
 ## Bug detail
 

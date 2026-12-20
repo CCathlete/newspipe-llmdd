@@ -5,7 +5,8 @@
 - Resolved: -
 - Bug ID: bug-7-session-permissions-autoaccept-nullifies-ask
 - Parent story: feat-8 / fix-enforce-advisor-read-only-approval
-- Work item: Pending
+- Work item: Bug 42 https://github.com/CCathlete/newspipe-llmdd/issues/42
+- Board: https://github.com/users/CCathlete/projects/3/
 
 ## Bug detail
 

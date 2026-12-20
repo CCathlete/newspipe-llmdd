@@ -3,6 +3,8 @@
 - Status: Implemented
 - Created: 2026-10-11
 - Feature ID: feat-4-refactor-python-into-discipline
+- Board: https://github.com/users/CCathlete/projects/3/
+- Work item: Feature 17 https://github.com/CCathlete/newspipe-llmdd/issues/17
 
 ## Synopsis
 

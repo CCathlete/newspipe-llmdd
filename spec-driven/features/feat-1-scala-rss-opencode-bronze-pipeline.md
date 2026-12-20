@@ -3,6 +3,8 @@
 - Status: Implemented
 - Created: 2026-10-10
 - Feature ID: feat-1-scala-rss-opencode-bronze-pipeline
+- Board: https://github.com/users/CCathlete/projects/3/
+- Work item: Feature 4 https://github.com/CCathlete/newspipe-llmdd/issues/4
 
 ## Synopsis
 
@@ -78,6 +80,7 @@ convergence CONVERGED). Baseline DTR of the Python codebase (design input):
   `kafka`, `spark`, `delta`, or `rome` imports (criterion 7).
 
 ## Phase fix-arch-scala3-compliance: arch-scala3-compliance
+- Work item: User Story 8 https://github.com/CCathlete/newspipe-llmdd/issues/8
 
 - Status: Implemented
 - Phase ID: fix-arch-scala3-compliance
@@ -151,6 +154,7 @@ checklist cites this feature (7).
 - .LLMDD/ARCH.scala3_compliance_checklist.md all 5 sections populated
 
 ## Phase fix-scala-layer-layout: scala-layer-layout
+- Work item: User Story 7 https://github.com/CCathlete/newspipe-llmdd/issues/7
 
 - Status: Implemented
 - Phase ID: fix-scala-layer-layout
@@ -212,6 +216,7 @@ Implemented in 1fe3e25. All 8 CUs (cu-001..cu-008) implemented across 7 waves, 0
 - `NEWSPIPE_BRONZE_PATH=/tmp/x sbt "runMain newspipe.control.entryPoint.Main"` reads the override (criterion 4)
 
 ## Phase fix-split-standalone-pipelines: split-standalone-pipelines
+- Work item: User Story 6 https://github.com/CCathlete/newspipe-llmdd/issues/6
 
 - Status: Implemented
 - Phase ID: fix-split-standalone-pipelines
@@ -310,6 +315,7 @@ lead-process failure cost the record, not the code.
 - Root `sbt compile` still exits 0 (criterion 5)
 
 ## Phase fix-enforce-opencode-timeout: enforce-opencode-timeout
+- Work item: User Story 5 https://github.com/CCathlete/newspipe-llmdd/issues/5
 
 - Status: Implemented
 - Phase ID: fix-enforce-opencode-timeout

@@ -3,6 +3,8 @@
 - Status: In Progress
 - Created: 2026-11-26
 - Feature ID: feat-16-scan-and-validate-rss-sources
+- Board: https://github.com/users/CCathlete/projects/3/
+- Work item: Feature 12 https://github.com/CCathlete/newspipe-llmdd/issues/12
 
 ## Synopsis
 

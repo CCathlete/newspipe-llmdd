@@ -5,8 +5,9 @@
 - Resolved: -
 - Bug ID: bug-3-runmain-provided-spark-classpath
 - Parent story: feat-1 / fix-accept-bare-label-aliases
-- Work item: Pending
+- Work item: Bug 35 https://github.com/CCathlete/newspipe-llmdd/issues/35
 - Related features: -
+- Board: https://github.com/users/CCathlete/projects/3/
 
 ## Bug detail
 

@@ -5,7 +5,8 @@
 - Resolved: -
 - Bug ID: bug-11-final-wave-never-commits-off-by-one-wave-number
 - Parent story: Unassigned (legacy bug)
-- Work item: Pending
+- Work item: Bug 29 https://github.com/CCathlete/newspipe-llmdd/issues/29
+- Board: https://github.com/users/CCathlete/projects/3/
 
 ## Bug detail
 

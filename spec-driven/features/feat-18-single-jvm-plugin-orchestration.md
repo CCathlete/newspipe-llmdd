@@ -3,6 +3,8 @@
 - Status: Proposed
 - Created: 2026-12-19
 - Feature ID: feat-18-single-jvm-plugin-orchestration
+- Board: https://github.com/users/CCathlete/projects/3/
+- Work item: Feature 14 https://github.com/CCathlete/newspipe-llmdd/issues/14
 
 ## Motivation
 
@@ -81,6 +83,7 @@ In scope: a runtime contract package, a Spark runtime plugin that owns a single 
 Proposed. No baseline DTR, CU draft or ITR exists yet. A fresh `dtr-builder` baseline of the pipelines, plugins and orchestration structure is required before CU drafting; record the DTR path and ITR directory here once produced. Move to In Progress when CUs are assigned; Implemented only after all waves finish and E2E verification is green.
 
 ## Phase: newspipe launcher installation
+- Work item: User Story 15 https://github.com/CCathlete/newspipe-llmdd/issues/15
 
 - Status: Planned
 - Requested: 2026-12-19

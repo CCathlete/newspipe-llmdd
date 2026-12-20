@@ -3,6 +3,8 @@
 - Status: Implemented
 - Created: 2026-10-19
 - Feature ID: feat-9-single-launcher-and-legible-logs
+- Board: https://github.com/users/CCathlete/projects/3/
+- Work item: Feature 25 https://github.com/CCathlete/newspipe-llmdd/issues/25
 
 ## Synopsis
 

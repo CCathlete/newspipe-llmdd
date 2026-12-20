@@ -5,8 +5,9 @@
 - Resolved: 2026-10-19
 - Bug ID: bug-4-dedup-before-sink-write-loses-data
 - Parent story: feat-1 / fix-split-standalone-pipelines
-- Work item: Pending
+- Work item: Bug 37 https://github.com/CCathlete/newspipe-llmdd/issues/37
 - Related features: fix-5-split-standalone-pipelines
+- Board: https://github.com/users/CCathlete/projects/3/
 
 ## Bug detail
 

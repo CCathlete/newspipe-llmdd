@@ -5,7 +5,8 @@
 - Resolved: -
 - Bug ID: bug-4-layer-layout-demands-violated
 - Parent story: feat-1 / fix-split-standalone-pipelines
-- Work item: Pending
+- Work item: Bug 38 https://github.com/CCathlete/newspipe-llmdd/issues/38
+- Board: https://github.com/users/CCathlete/projects/3/
 
 ## Bug detail
 

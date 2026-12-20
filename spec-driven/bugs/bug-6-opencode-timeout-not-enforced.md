@@ -5,8 +5,9 @@
 - Resolved: 2026-10-16
 - Bug ID: bug-6-opencode-timeout-not-enforced
 - Parent story: feat-1 / fix-enforce-opencode-timeout
-- Work item: Pending
+- Work item: Bug 41 https://github.com/CCathlete/newspipe-llmdd/issues/41
 - Related features: -
+- Board: https://github.com/users/CCathlete/projects/3/
 
 ## Bug detail
 

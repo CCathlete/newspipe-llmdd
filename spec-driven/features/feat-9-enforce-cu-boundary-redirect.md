@@ -4,6 +4,8 @@
 - Created: 2026-10-22
 - Implemented: 2026-10-24
 - Feature ID: feat-9-enforce-cu-boundary-redirect
+- Board: https://github.com/users/CCathlete/projects/3/
+- Work item: Feature 22 https://github.com/CCathlete/newspipe-llmdd/issues/22
 
 ## Synopsis
 
@@ -150,6 +152,7 @@ The following errors were discovered after the feature was prepared/marked imple
   on `ast.parse` plus the behavioural tests.
 
 ## Phase fix-boundary-correction-and-review: Fix CU boundary correction pass runtime bug and harden review process
+- Work item: User Story 24 https://github.com/CCathlete/newspipe-llmdd/issues/24
 
 - Status: Implemented
 - Phase ID: fix-boundary-correction-and-review
@@ -201,6 +204,7 @@ CU-002: Mark bugs as resolved and update docs
 - .LLMDD/spec-driven/features/feat-9-*.md: add fix phase reference
 
 ## Phase fix-enforce-cu-boundaries: Enforce CU boundaries
+- Work item: User Story 23 https://github.com/CCathlete/newspipe-llmdd/issues/23
 
 - Status: Implemented
 - Phase ID: fix-enforce-cu-boundaries

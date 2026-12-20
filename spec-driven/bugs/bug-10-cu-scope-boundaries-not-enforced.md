@@ -5,7 +5,8 @@
 - Resolved: -
 - Bug ID: bug-10-cu-scope-boundaries-not-enforced
 - Parent story: feat-9 / fix-enforce-cu-boundaries
-- Work item: Pending
+- Work item: Bug 28 https://github.com/CCathlete/newspipe-llmdd/issues/28
+- Board: https://github.com/users/CCathlete/projects/3/
 
 ## Bug detail
 

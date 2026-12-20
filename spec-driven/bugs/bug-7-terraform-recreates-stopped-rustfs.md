@@ -5,7 +5,8 @@
 - Resolved: 2026-10-20
 - Bug ID: bug-7-terraform-recreates-stopped-rustfs
 - Parent story: feat-8 / fix-enforce-advisor-read-only-approval
-- Work item: Pending
+- Work item: Bug 43 https://github.com/CCathlete/newspipe-llmdd/issues/43
+- Board: https://github.com/users/CCathlete/projects/3/
 
 ## Bug detail
 
