@@ -1,0 +1,6 @@
+# COORDINATES: cu-003
+
+FILE.pipelines/ingestion/src/main/scala/newspipe/ingestion/control/dependencyInjection/AppContainer.scala (the pointer table it produces)
+FILE.pipelines/bronze/inner_layer/identity_grouping/build.sbt (creation: absent from the baseline DTR)
+FILE.pipelines/bronze/inner_layer/identity_grouping/src/main/scala/newspipe/identity/application/services/IdentityGroupingService.scala (creation)
+FILE.pipelines/bronze/inner_layer/identity_grouping/src/main/scala/newspipe/identity/plugin/IdentityGroupingPlugin.scala (creation)

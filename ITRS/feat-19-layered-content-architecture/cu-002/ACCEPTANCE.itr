@@ -1,0 +1,4 @@
+# ACCEPTANCE: cu-002
+
+- `cd pipelines/bronze/between_layers/ingestion && sbt -batch test` exits 0.
+- After a run, `s3a://lakehouse/bronze/content/` holds one JSON file per item and `s3a://lakehouse/bronze/pointers` holds one row per write.

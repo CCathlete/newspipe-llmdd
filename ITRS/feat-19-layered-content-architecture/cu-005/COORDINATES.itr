@@ -1,0 +1,8 @@
+# COORDINATES: cu-005
+
+FILE.pipelines/enrichment/src/main/scala/newspipe/enrichment/control/dependencyInjection/AppContainer.scala
+FILE.pipelines/enrichment/src/main/scala/newspipe/enrichment/infrastructure/bronze/BronzeReplaySource.scala (deleted)
+FILE.pipelines/enrichment/src/main/scala/newspipe/enrichment/infrastructure/env/Env.scala
+FILE.pipelines/enrichment/src/test/scala/newspipe/enrichment/BronzeReplaySourceSpec.scala (deleted)
+FILE.pipelines/enrichment/src/main/scala/newspipe/enrichment/infrastructure/silver/SilverContentReplay.scala (creation)
+FILE.pipelines/enrichment/src/test/scala/newspipe/enrichment/SilverContentReplaySpec.scala (creation)

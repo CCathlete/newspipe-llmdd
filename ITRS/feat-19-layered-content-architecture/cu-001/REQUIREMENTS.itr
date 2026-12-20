@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-001
+
+The pipelines are flat (pipelines/ingestion, pipelines/enrichment) while the content architecture is layered bronze > silver > gold, each layer with inner_layer and between_layers. Ingestion must sit in bronze between-layers, enrichment in gold inner-layer, and silver must exist with both groupings empty.

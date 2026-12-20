@@ -1,0 +1,44 @@
+# CU-ID: arch
+# CU-TYPE: ArchCU
+# TIMESTAMP: 2026-12-20T08:10:09.171452725Z
+# DTR-COORDINATES: 
+
+Architecture rules for the feat-19 layered content architecture of NewsPipe.
+
+LAYER.ORDER: domain > application > infrastructure > control. Dependencies point inward only. Ports and pure models live in domain/application, adapters in infrastructure, construction in control.
+
+DATA.LAYERS: content flows bronze > silver > gold. Each pipeline tree sits under pipelines/<layer>/<inner_layer|between_layers>/<pipeline>. Bronze holds raw content files and pointers, identity groups, and the pointer-to-silver publisher. Silver holds the canonical content table. Gold holds enrichment over silver content.
+
+ARCH.HEX: every pipeline boundary is a trait. Each pipeline defines its own ports and depends only on newspipe-runtime-contract. Shared plugins never import a pipeline.
+
+ARCH.PORTS: outbound ports (PointerSource, ContentReader, IdentityGroupSink, IdentityGroupSource, ContentTableSink, Queue, SessionProvider, ObjectStoreConfigurator, LogProbe) are defined by the caller and implemented by adapters. Flow is outbound -> inbound.
+
+ARCH.DI: Spark adapters, blob readers, Delta sinks, queues and tickers are constructed only in orchestration or in a pipeline AppContainer. No service locator, no global mutable singleton.
+
+ARCH.DIP: PipelinePlugin sees RuntimeContext and nothing concrete. Each plugin implements PipelinePlugin[SparkSession].
+
+ARCH.NO_CROSS_LAYER: domain imports no Spark, gRPC, JDBC or HTTP. application imports domain plus the standard library and the contract. infrastructure imports application, domain and the contract. control imports all layers of its own pipeline only.
+
+ARCH.INDEPENDENCE: no pipeline depends on another pipeline or on a runtime plugin implementation; only newspipe-runtime-contract is shared. Each pipeline owns a unique package namespace.
+
+ARCH.IDENTITY: identity grouping is content-addressed: a group is keyed by the SHA-256 of the file bytes plus the byte length, so equal content from different pointers collapses to one group and a hash collision with a different length stays separate. Grouping and silver publication are idempotent MERGE upserts.
+
+ARCH.CONTENT: content files are immutable per item id and are addressed by pointer. The silver content table stores one representative pointer per identity group and nothing else. Enrichment streams the representative content and never reads bronze.
+
+ARCH.FAILURE: a plugin boundary catches Throwable, logs the error class plus message, and isolates the failure to that plugin. A linkage error is never silent. The assembly merge strategy for newspipe/** is MergeStrategy.deduplicate.
+
+ARCH.BOUNDED: one Spark session with local[N] and fixed shuffle partitions, a bounded queue with backpressure, a bounded probe buffer with drop-oldest, and a bounded worker pool.
+
+ARCH.LOGGING: every plugin emits through LogProbe; LoggerServer is the single gRPC receiver; EventStore is the only SQLite writer; ConsoleRenderer is the only console writer.
+
+APP.LANGUAGE: Scala 3.3.4 on JDK 21 with sbt for JVM code; shell helpers live under scripts/ and follow the repository's bash style.
+
+ARCH.SEVERITY: CRITICAL, MAJOR, MINOR, TRIVIAL. CRITICAL and MAJOR stop the chain.
+
+STATUS: every Coder reports COMPLETED, BLOCKED or ESCALATED with a self-assessed SEVERITY in its feedback file.
+
+Prove: each implementation step carries the exact command and expected output that demonstrates the step landed.
+
+Do NOT touch: conf/feeds.conf, conf/sources.json, .env
+
+Stop when: all CU proves are green and no forbidden file has changed.

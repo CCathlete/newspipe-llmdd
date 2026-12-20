@@ -1,0 +1,6 @@
+# COORDINATES: cu-002
+
+FILE.pipelines/ingestion/src/main/scala/newspipe/ingestion/control/dependencyInjection/AppContainer.scala
+FILE.pipelines/ingestion/src/main/scala/newspipe/ingestion/infrastructure/env/Env.scala
+FILE.conf/ingestion.conf
+FILE.pipelines/ingestion/src/test/scala/newspipe/ingestion/DeltaBronzeSpec.scala

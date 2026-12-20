@@ -1,0 +1,6 @@
+# COORDINATES: cu-004
+
+FILE.pipelines/enrichment/src/main/scala/newspipe/enrichment/control/dependencyInjection/AppContainer.scala (unchanged neighbour tree; the new pipeline is separate)
+FILE.pipelines/bronze/between_layers/to_silver/build.sbt (creation: absent from the baseline DTR)
+FILE.pipelines/bronze/between_layers/to_silver/src/main/scala/newspipe/tosilver/application/services/ToSilverService.scala (creation)
+FILE.pipelines/bronze/between_layers/to_silver/src/main/scala/newspipe/tosilver/plugin/ToSilverPlugin.scala (creation)

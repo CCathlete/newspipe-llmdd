@@ -1,0 +1,18 @@
+# CU-ID: legend
+# CU-TYPE: LegendCU
+# TIMESTAMP: 2026-12-20T08:10:09.174466145Z
+# DTR-COORDINATES: 
+
+Legend for the feat-19 layered content architecture.
+
+CU IDs: cu-001 (layer tree layout), cu-002 (ingestion content files and pointer rows), cu-003 (identity_grouping pipeline), cu-004 (to_silver pipeline), cu-005 (enrichment replays silver content), cu-006 (orchestrator registry and build modules).
+
+SECTIONS: REQUIREMENTS, COORDINATES, IMPLEMENTATION_STEPS, ACCEPTANCE.
+
+STATUS values: COMPLETED, BLOCKED, ESCALATED. SEVERITY values: CRITICAL, MAJOR, MINOR, TRIVIAL.
+
+Prove: a command under each step; a step without a passing Prove is not done.
+
+Do NOT touch: an explicit per-step list; violating it is a CRITICAL finding.
+
+Stop when: the step's Prove command has the stated output.

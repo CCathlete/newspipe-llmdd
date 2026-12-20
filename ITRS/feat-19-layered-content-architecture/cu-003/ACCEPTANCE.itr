@@ -1,0 +1,4 @@
+# ACCEPTANCE: cu-003
+
+- `cd pipelines/bronze/inner_layer/identity_grouping && sbt -batch test` exits 0.
+- `cd pipelines/bronze/inner_layer/identity_grouping && sbt -batch publishLocal` exits 0.

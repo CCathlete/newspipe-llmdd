@@ -1,0 +1,5 @@
+# COORDINATES: cu-001
+
+FILE.pipelines/ingestion/src/main/scala/newspipe/ingestion/control/dependencyInjection/AppContainer.scala
+FILE.pipelines/enrichment/src/main/scala/newspipe/enrichment/control/dependencyInjection/AppContainer.scala
+FILE.scripts/build-newspipe.sh

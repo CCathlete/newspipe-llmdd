@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-003
+
+Nothing deduplicates bronze content: the same article ingested from two feeds is stored twice. The bronze inner-layer pipeline identity_grouping must read pointer rows, hash each file's bytes with SHA-256 plus byte length, group equal content, and MERGE the groups (hash, length, representative pointer, sorted members) into an identity-group table idempotently.

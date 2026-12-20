@@ -1,0 +1,4 @@
+# ACCEPTANCE: cu-006
+
+- `cd orchestration && sbt -batch test` exits 0.
+- `scripts/build-newspipe.sh --check | grep -c publishLocal` prints `8`.

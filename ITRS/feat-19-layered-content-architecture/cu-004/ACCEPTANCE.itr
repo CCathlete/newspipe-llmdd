@@ -1,0 +1,4 @@
+# ACCEPTANCE: cu-004
+
+- `cd pipelines/bronze/between_layers/to_silver && sbt -batch test` exits 0.
+- `cd pipelines/bronze/between_layers/to_silver && sbt -batch publishLocal` exits 0.

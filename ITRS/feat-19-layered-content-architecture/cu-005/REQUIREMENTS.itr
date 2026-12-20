@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-005
+
+Enrichment replays from its own bronze output table, whose schema has no content column, so a run with enrichment alone logs UNRESOLVED_COLUMN and processes nothing. As a gold inner-layer pipeline it must stream content from the silver content table: read representative pointers, fetch each content file, decode the record, and feed the items to enrichment.

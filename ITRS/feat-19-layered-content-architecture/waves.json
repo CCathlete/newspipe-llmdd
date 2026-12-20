@@ -1,0 +1,6 @@
+[
+  {"wave": 1, "description": "Layer tree layout: ingestion to bronze between-layers, enrichment to gold inner-layer.", "cus": ["cu-001"]},
+  {"wave": 2, "description": "Identity grouping and silver publication pipelines.", "cus": ["cu-003", "cu-004"]},
+  {"wave": 3, "description": "Ingestion content pointers and enrichment silver-content replay.", "cus": ["cu-002", "cu-005"]},
+  {"wave": 4, "description": "Orchestrator registry, build modules and registry test.", "cus": ["cu-006"]}
+]

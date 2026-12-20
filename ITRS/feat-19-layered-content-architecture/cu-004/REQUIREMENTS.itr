@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-004
+
+The identity groups have no publisher into silver. The bronze between-layers pipeline to_silver must read the identity-group table and MERGE one representative row per group into the silver content table (content id, representative pointer, content length, member count), idempotently.

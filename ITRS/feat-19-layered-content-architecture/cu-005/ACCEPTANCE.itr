@@ -1,0 +1,4 @@
+# ACCEPTANCE: cu-005
+
+- `cd pipelines/gold/inner_layer/enrichment && sbt -batch test` exits 0.
+- `grep -rn 'BronzeReplaySource' pipelines/gold/inner_layer/enrichment/src` prints nothing.

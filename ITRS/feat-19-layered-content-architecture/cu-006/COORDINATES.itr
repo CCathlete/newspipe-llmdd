@@ -1,0 +1,6 @@
+# COORDINATES: cu-006
+
+FILE.orchestration/src/main/scala/newspipe/orchestration/PluginRegistry.scala
+FILE.orchestration/build.sbt
+FILE.scripts/build-newspipe.sh
+FILE.orchestration/src/test/scala/newspipe/orchestration/PluginRegistrySpec.scala

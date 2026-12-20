@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-002
+
+Ingestion writes one partitioned Delta row table with content inline, so there are no per-item content files or pointers for identity grouping to work on. Ingestion must store each item as a content file addressed by a stable pointer and append a pointer row (pointer, feed url, item id, stored at) to a pointer table.

@@ -1,0 +1,4 @@
+# ACCEPTANCE: cu-001
+
+- `test -d pipelines/bronze/between_layers/ingestion && test -d pipelines/gold/inner_layer/enrichment && test -d pipelines/silver/between_layers` exits 0.
+- `scripts/build-newspipe.sh --check` lists the two layered module paths.

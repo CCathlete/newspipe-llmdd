@@ -1,0 +1,13 @@
+{
+  "id": "H-FEAT19-LAYERING",
+  "statement": "The proposed change at FILE.pipelines/ingestion/src/main/scala/newspipe/ingestion/control/dependencyInjection/AppContainer.scala and FILE.pipelines/enrichment/src/main/scala/newspipe/enrichment/control/dependencyInjection/AppContainer.scala satisfies the layered bronze/silver/gold content flow without violating ARCH.INDEPENDENCE: ingestion stores per-item content files with pointer rows, identity_grouping deduplicates them into hash-keyed groups, to_silver writes group representatives into a silver content table, and enrichment streams content from silver instead of replaying bronze.",
+  "dtr_coordinates": [
+    "FILE.pipelines/ingestion/src/main/scala/newspipe/ingestion/control/dependencyInjection/AppContainer.scala",
+    "FILE.pipelines/enrichment/src/main/scala/newspipe/enrichment/control/dependencyInjection/AppContainer.scala",
+    "FILE.pipelines/enrichment/src/main/scala/newspipe/enrichment/infrastructure/bronze/BronzeReplaySource.scala",
+    "FILE.orchestration/src/main/scala/newspipe/orchestration/PluginRegistry.scala"
+  ],
+  "gate_probability_for_correctness": 0.85,
+  "prior": 0.85,
+  "justification": "Evidence from the current tree: no bronze/silver/gold grouping exists under pipelines, no identity grouping or silver content table type exists, enrichment replays from BronzeReplaySource over its own bronze output table, and ingestion writes one partitioned Delta row table instead of per-item content files with pointers. That is why a run with enrichment alone cannot find raw content. The proposed flow gives each layer one job: ingestion writes stable per-item files plus pointer rows, identity_grouping groups equal bytes by hash and length, to_silver publishes one representative per group, and enrichment streams the representative file. Each pipeline keeps its own package namespace and depends only on the runtime contract, so ARCH.INDEPENDENCE is preserved."
+}

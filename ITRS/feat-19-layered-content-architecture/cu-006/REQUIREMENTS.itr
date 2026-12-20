@@ -1,0 +1,3 @@
+# REQUIREMENTS: cu-006
+
+The two new layer pipelines are not started by the orchestrator and are not published by the build script. Register identity_grouping and to_silver as plugins, add their modules to the orchestration dependencies and to the build script, and keep the registry test in sync.
