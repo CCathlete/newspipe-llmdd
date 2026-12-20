@@ -1,6 +1,6 @@
 # feat-16: Scan and validate RSS source manifests
 
-- Status: In Progress
+- Status: Implemented
 - Created: 2026-11-26
 - Feature ID: feat-16-scan-and-validate-rss-sources
 - Board: https://github.com/users/CCathlete/projects/3/
