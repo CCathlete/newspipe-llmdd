@@ -3,6 +3,8 @@
 - Status: In Progress
 - Created: 2026-12-20
 - Feature ID: feat-19-layered-content-architecture
+- Board: https://github.com/users/CCathlete/projects/3/
+- Work item: Feature 47 https://github.com/CCathlete/newspipe-llmdd/issues/47
 
 ## Motivation
 
@@ -67,3 +69,9 @@ with the baseline at
 hypothesis record is under `.LLMDD/ITRS/feat-19-layering/`. The feature stays
 In Progress until the full bronze > silver > gold flow is verified end to end
 against the lakehouse.
+
+Child work items:
+- User Story 48 https://github.com/CCathlete/newspipe-llmdd/issues/48 (wave 1: layer tree layout)
+- User Story 49 https://github.com/CCathlete/newspipe-llmdd/issues/49 (wave 2: identity grouping and silver publication)
+- User Story 50 https://github.com/CCathlete/newspipe-llmdd/issues/50 (wave 3: ingestion content pointers and enrichment silver replay)
+- User Story 51 https://github.com/CCathlete/newspipe-llmdd/issues/51 (wave 4: orchestrator registry and build modules)
