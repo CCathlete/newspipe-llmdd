@@ -75,3 +75,52 @@ Child work items:
 - User Story 49 https://github.com/CCathlete/newspipe-llmdd/issues/49 (wave 2: identity grouping and silver publication)
 - User Story 50 https://github.com/CCathlete/newspipe-llmdd/issues/50 (wave 3: ingestion content pointers and enrichment silver replay)
 - User Story 51 https://github.com/CCathlete/newspipe-llmdd/issues/51 (wave 4: orchestrator registry and build modules)
+
+## Phase: ingestion and enrichment flows with standalone pipeline entry points
+
+- Status: Planned
+- Phase ID: feat-19-flows-and-standalone-pipelines
+- Requested: 2026-12-20
+
+### Synopsis
+
+The `ingestion` and `enrichment` flags currently select one plugin each. They must select flows: the ingestion flow runs ingestion, then identity_grouping, then to_silver; the enrichment flow runs enrichment today and is modelled as an ordered flow so more pipelines can be appended later without a CLI change. Every pipeline stays an independently buildable and runnable sbt module, and the launcher imports the pipelines as modules instead of owning their code.
+
+### Requirements
+
+1. A flow is an ordered list of plugins. The orchestration module defines the flows and the CLI flags select them.
+2. `run ingestion` runs the ingestion flow in dependency order: ingestion, identity_grouping, to_silver.
+3. `run enrichment` runs the enrichment flow. It contains only enrichment today and accepts more pipelines later without changing the CLI.
+4. `run all` runs every flow and starts each pipeline once, with no duplicate starts.
+5. Every pipeline remains its own sbt module: it builds and its tests pass from its own directory.
+6. Every pipeline can run by itself: each module has a standalone entry point that assembles a minimal runtime (one Spark session, in-process queue, stderr log probe) and runs the pipeline without the orchestrator.
+7. The launcher consumes the pipelines as importable modules (sbt dependencies plus registered plugins) and never copies their sources.
+
+### Acceptance criteria
+
+1. `newspipe run ingestion` starts exactly ingestion, identity-grouping and to-silver, in that order, and not enrichment.
+2. `newspipe run enrichment` starts exactly enrichment and not the ingestion flow.
+3. `newspipe run all` starts all four pipelines exactly once.
+4. `sbt test` passes in each pipeline directory on its own.
+5. The standalone entry point in each pipeline directory runs that pipeline without the orchestrator.
+6. Adding a pipeline to the enrichment flow requires changing only the flow definition.
+
+### Tests
+
+| Test | Expected | Passed/Failed |
+|---|---|---|
+| `newspipe run ingestion` plugin start line | ingestion, identity-grouping, to-silver in order | Pending |
+| `newspipe run enrichment` plugin start line | enrichment only | Pending |
+| `newspipe run all` plugin start line | four plugins, no duplicates | Pending |
+| per-pipeline `sbt test` | all green | Pending |
+| per-pipeline standalone run | pipeline loop starts and stops without the orchestrator | Pending |
+
+### Edge cases
+
+| Edge case | Handled? | How |
+|---|---|---|
+| Same pipeline listed in two flows | Planned | `run all` starts each pipeline once by name. |
+| Flow order matters (to_silver needs groups) | Planned | Flows list pipelines in dependency order. |
+| Standalone run without the object store | Planned | Readiness gate reports and the pipeline retries without crashing. |
+| Standalone Spark session | Planned | Exactly one session per standalone process. |
+| Empty flow | Planned | Rejected at parse time. |
