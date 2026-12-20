@@ -55,7 +55,10 @@ already-linked artifact.
 
 4. Using the board's normal interface (API/CLI/MCP available in the
    environment: `gh` for GitHub, `az boards` for Azure DevOps, Jira API/CLI as
-   available), find or create the matching work item:
+   available), find or create the matching work item. Assign every item to the
+   Designer's board account by default (`CCathlete` on GitHub: pass
+   `--assignee CCathlete` on create, and
+   `gh issue edit <n> --add-assignee CCathlete` when linking an existing item):
 
    - **Feature specfile -> existing Feature work item**: locate the
      Feature work item the Designer/product owner created (by key/id/URL the
@@ -112,6 +115,8 @@ Only stage the specfiles that were actually linked. Never push.
 
 - No board provided => no linking, no edits, no commit.
 - Do not invent work item ids/URLs.
+- Assign every linked or created work item to the Designer's board account
+  by default (`CCathlete` on GitHub); an unassigned item is a linking defect.
 - Do not create Feature work items by default; link to the Designer/product-owner-created Feature.
 - Feature specs must carry motivation, synopsis, requirements, acceptance criteria, global tests, and global edge cases before linking; implementation detail belongs in user-story phase sections.
 - Bug and User Story work items must carry the full spec/section detail, not a title-only stub.
