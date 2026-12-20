@@ -135,37 +135,42 @@ The `ingestion` and `enrichment` flags currently select one plugin each. They mu
 
 ### Synopsis
 
-Enrichment still writes its output to the retired bronze and silver enrichment tables, recreating data the layered architecture removed. Its only output must be gold. In the same cycle the animated status line must summarize what every stage has processed since start, not just queue depth and dropped events, because the growing queue number is otherwise the only visible signal.
+Enrichment still writes its output to the retired bronze and silver enrichment tables, recreating data the layered architecture removed. Its only output must be gold. In the same cycle the animated status line must summarize every running stage with a pending count and a successful count, in one generic format for any pipeline in the selected flow, replacing the single aggregate queue number that is otherwise the only visible signal.
 
 ### Requirements
 
 1. Enrichment writes only the gold table. The bronze/enrichment and silver/enrichment tables are retired: no code path or configuration reads or writes them.
-2. The animated status line shows, for every stage, a cumulative count of items processed since the process started: ingestion, identity-grouping, to-silver and enrichment, next to the queue depth and dropped events.
-3. Counters are thread-safe, monotonic and reset per process. Each processed item increments its stage exactly once.
-4. Counters are exposed through the runtime contract so a plugin increments them without depending on the logger, the orchestrator or another pipeline.
-5. The queue depth keeps its meaning: items already ingested and waiting for the next stage.
+2. The animated status line shows, for every running stage, `pending=<n> ok=<n>`: rows known but not yet processed, and rows processed successfully since the process started.
+3. The format is generic. It renders whatever stages the selected flow started, with no stage-specific code in the renderer: the enrichment flow shows an enrichment segment today, and the ingestion flow shows ingestion, identity-grouping and to-silver segments.
+4. Pending counts discovered-but-unfinished work (the in-process queue depth of a queue-fed stage counts here). Ok increments only on success, never on failure.
+5. Counters are thread-safe, monotonic per process, reset per process, and exposed through the runtime contract so a plugin increments them without depending on the logger, the orchestrator or another pipeline.
+6. The old aggregate queue number is replaced by the per-stage pending counts.
 
 ### Acceptance criteria
 
 1. After a run, only gold gained rows; the bronze and silver enrichment paths stay absent.
 2. No active configuration or source names the bronze or silver enrichment paths.
-3. The status line renders `ingestion=<n> identity-grouping=<n> to-silver=<n> enrichment=<n>` and the numbers grow during a run.
-4. A unit test proves that a rendered snapshot contains every stage total and that concurrent increments are not lost.
+3. The status line renders one `pending=... ok=...` segment per running stage, and the numbers change during a run.
+4. `newspipe run enrichment` shows an enrichment segment; `newspipe run ingestion` shows the three bronze segments.
+5. A unit test proves that concurrent increments are not lost and that a failed row does not increment ok.
 
 ### Tests
 
 | Test | Expected | Passed/Failed |
 |---|---|---|
 | run the flows, then list the lakehouse | only gold/enrichment exists among enrichment outputs | Pending |
-| `grep -rn 'enrichment' conf` for bronze and silver paths | no bronze or silver enrichment path |
-| status line during a run | all four stage totals, growing | Pending |
-| concurrent increment test | final count equals the number of increments | Pending |
+| `grep -rn 'enrichment' conf` | no bronze or silver enrichment path | Pending |
+| `newspipe run enrichment` status line | enrichment pending/ok segment, changing | Pending |
+| `newspipe run ingestion` status line | ingestion, identity-grouping, to-silver segments | Pending |
+| concurrent increment test | final count equals increments; failures not counted | Pending |
 
 ### Edge cases
 
 | Edge case | Handled? | How |
 |---|---|---|
-| A stage is not part of the selected flow | Planned | Its counter stays absent from the status line. |
+| A stage is not part of the selected flow | Planned | No segment is rendered for it. |
 | Many plugins increment at once | Planned | Atomic counters; no lost updates. |
+| A row fails processing | Planned | Ok does not advance; the failure is logged. |
 | Long-running process | Planned | Counters are cumulative and monotonic until restart. |
-| Enrichment run with no gold sink available | Planned | The failure is logged and the stage total does not advance. |
+| Backlog larger than the queue capacity | Planned | Pending reflects queue depth plus items in flight. |
+| Enrichment run with no gold sink available | Planned | The failure is logged and ok does not advance. |
